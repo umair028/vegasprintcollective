@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vegas Print Collective | Custom T-Shirts, Hoodies and Sweatshirts</title>
+<meta name="description" content="Custom T-shirts, hoodies and sweatshirts from Las Vegas, printed on luxury blanks and made to order.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic:wdth@75..100&family=Rock+Salt&family=Inter:wght@400;500&family=Inter+Tight:wght@500&family=Lato:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--gold:#d6a23a;--text:#e9e7e2;--soft:#a5a29b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--text);font:400 15px/1.45 Inter,Arial,sans-serif;background:#0d0c0b}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
+
+.frame{height:100svh;min-height:620px}
+.hero{position:relative;height:100%;overflow:hidden;container-type:size;isolation:isolate;
+  background:
+    radial-gradient(26% 40% at 100% 100%,#6b4a13 0,#6b4a1300 100%),
+    radial-gradient(34% 34% at 96% 6%,#2e2c27 0,#2e2c2700 100%),
+    radial-gradient(34% 34% at 8% 4%,#282722 0,#28272200 100%),
+    radial-gradient(52% 56% at 52% 92%,#383632 0,#38363200 100%),
+    radial-gradient(34% 44% at 52% 42%,#3b352b 0,#3b352b00 100%),
+    #0d0c0b}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;mix-blend-mode:soft-light;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* --u = 1% of the design width, limited by height so everything scales together */
+.hero>*{--u:min(1cqw,1.5cqh);--x:6.2cqw}
+
+/* top bar */
+header{font-family:Lato,Arial,sans-serif;position:absolute;z-index:6;inset:3.4cqh var(--x) auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+nav{display:flex;gap:clamp(16px,2.2cqw,32px);font-size:15px;text-transform:uppercase}
+nav a{padding:12px 0;color:#fffaf0}
+nav a:hover,nav a[aria-current]{font-weight:700}
+.logo img{display:block;width:clamp(130px,calc(var(--u)*15),190px);height:auto}
+.icons{display:flex;justify-content:flex-end;gap:2px;margin-right:-11px}
+.icons>*{width:44px;height:44px;display:grid;place-items:center}
+.icons>*:hover{color:#f3dca6}
+.icons svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.drop{font-family:Lato,Arial,sans-serif;box-shadow:0 24px 60px rgba(20,12,2,.35);position:absolute;z-index:7;top:calc(3.4cqh + 62px);right:var(--x);width:min(260px,80cqw);padding:10px 22px;background:#17130d;border:0;border-radius:14px}
+.drop[hidden]{display:none}
+#search{display:flex;gap:10px;width:min(440px,88cqw);padding:12px}
+#search[hidden]{display:none}
+#search input{flex:1;height:46px;padding:0 16px;border:1px solid #5b4a28;border-radius:4px;background:#0d0b08;color:#fff;font:inherit;font-size:16px}
+#search button{padding:0 22px;border-radius:4px;background:var(--gold);color:#12100c;font-weight:700}
+#favs p{margin:10px 0 0;font-size:17px;color:#cfc7b2}
+#favs a{display:block;padding:9px 0 12px;font-size:17px;color:#d3a657}
+#favs a:hover{color:#f3dca6}
+
+
+h1{margin:0;font-weight:400}
+.word{position:absolute;z-index:1;top:23cqh;left:var(--x);right:var(--x);font:400 43cqh/.72 "League Gothic",Impact,sans-serif;white-space:nowrap;text-transform:uppercase}
+/* Big word: grey letters with a slow gold light passing over them, then a rest. */
+.word span{position:relative;display:inline-block;padding:.05em 0;margin:-.05em 0;color:transparent;
+  background:linear-gradient(#5e5c58 12%,#4b4945 45%,#22211f 96%);-webkit-background-clip:text;background-clip:text}
+.word span::after{content:"Vegas Print";position:absolute;inset:0;padding:inherit;
+  background:linear-gradient(105deg,#d6a23a00 40%,#b98a3e8c 45%,#e3bd74 49.5%,#f0d8a4 50.5%,#e3bd74 51.5%,#b98a3e8c 56%,#d6a23a00 61%) 100% 0/250% 100% no-repeat;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-mask:linear-gradient(#000 38%,rgba(0,0,0,.25) 68%,transparent 92%);mask:linear-gradient(#000 38%,rgba(0,0,0,.25) 68%,transparent 92%);
+  animation:glide 12s cubic-bezier(.4,.2,.6,.8) infinite}
+@keyframes glide{0%{background-position:100% 0}72%,100%{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.word span::after{animation:none}}
+.script{position:absolute;z-index:4;top:44cqh;left:var(--x);right:var(--x);display:flex;justify-content:space-between;font:400 calc(var(--u)*6.7)/1.5 "Rock Salt",cursive;color:var(--gold);-webkit-text-stroke:calc(var(--u)*.17) var(--gold);pointer-events:none}
+.sub{position:absolute;z-index:4;top:60.5cqh;left:var(--x);margin:0;font:400 max(17px,calc(var(--u)*1.9))/1.5 "Rock Salt",cursive;color:#f4f1ea}
+
+/* tilted hoodie card */
+.card{position:absolute;z-index:2;left:calc(50cqw + var(--u)*5);top:calc(50cqh - var(--u)*15);width:calc(var(--u)*20.5);height:calc(var(--u)*29.6);transform:rotate(20.3deg)}
+.card::before{content:"";position:absolute;inset:-1.6% -4% 1.6% 4%;border:1px solid #f3dca6;border-radius:calc(var(--u)*1.7);opacity:.5}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:calc(var(--u)*1.5);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.new{position:absolute;right:7%;bottom:12%;width:calc(var(--u)*5);min-width:44px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:#12100c;font-weight:500;font-size:max(13px,calc(var(--u)*1.4))}
+/* model */
+.model{position:absolute;z-index:3;bottom:0;left:50cqw;height:81cqh;transform:translateX(-50%);pointer-events:none}
+.model img{display:block;height:100%;width:auto;max-width:none;filter:drop-shadow(0 20px 40px rgba(0,0,0,.45))}
+
+.note{position:absolute;z-index:5;left:var(--x);bottom:11cqh;width:min(270px,26cqw)}
+h2{margin:0 0 10px;font:400 max(24px,calc(var(--u)*2.1))/1.02 "League Gothic",Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#f0ede6}
+.note p,.deal p{margin:0;color:var(--soft)}
+.deal{position:absolute;z-index:5;right:var(--x);bottom:8.7cqh;width:max(196px,calc(var(--u)*13.5));padding:22px 22px 16px;border-radius:16px;background:linear-gradient(160deg,#3a3834d9,#24231fd9);transition:background .2s}
+.deal:hover{background:#45423bd9}
+.deal p{font-size:14px;color:#b8b4aa}
+.more{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-weight:500;font-size:14px}
+.more svg{width:26px;height:26px;fill:none;stroke:var(--gold);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* statement under the hero */
+.intro{padding:clamp(88px,8vw,150px) 0 clamp(34px,3vw,56px);background:#0d0c0b;text-align:center;font-family:Inter,Arial,sans-serif;overflow:hidden}
+.mid{padding:0 6.2vw}
+.mid>*{margin:0}
+.mid .marks{color:var(--gold);font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+.marks span{margin:0 .5em}
+.mid h2{margin:26px 0 22px;color:#f1efea;font:400 clamp(52px,4.8vw,92px)/1 "League Gothic",Impact,sans-serif;letter-spacing:.015em}
+.mid p:not(.marks){color:#cfccc5;font-size:clamp(16px,1.15vw,20px);line-height:1.5}
+.mid div{margin-top:36px}
+.mid a{display:inline-block;padding:15px 32px;border-radius:4px;font:500 17px/1.2 "Inter Tight",Inter,Arial,sans-serif;text-decoration:none}
+/* the moving line: three equal copies, each slides by its own width, so the loop has no seam */
+.belt{display:flex;width:max-content;margin-top:clamp(80px,7.5vw,140px)}
+.belt ul{flex:none;display:flex;justify-content:space-around;min-width:100vw;margin:0;padding:0;list-style:none;animation:belt 32s linear infinite}
+.belt li{display:flex;align-items:center;color:#cfccc5;font-size:15px;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+.belt li::after{content:"";width:5px;height:5px;margin:0 54px;border-radius:50%;background:var(--gold)}
+.belt:hover ul{animation-play-state:paused}
+@keyframes belt{to{transform:translateX(-100%)}}
+/* the text rises in when it comes on screen (.wait is set by the script) */
+.mid>*{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1)}
+.mid>:nth-child(2){transition-delay:.1s}.mid>:nth-child(3){transition-delay:.2s}.mid>:nth-child(4){transition-delay:.3s}
+.wait .mid>*{opacity:0;translate:0 26px}
+@media(prefers-reduced-motion:reduce){.belt ul{animation:none}}
+
+/* categories: pinned while the outer cards slide out from the centre stack. --s = spread 0-1, --i = names and buttons 0-1 */
+.cats{--s:1;--i:1;height:200vh;background:#0d0c0b;font:500 clamp(16px,1.25vw,22px)/1.25 "Inter Tight",Inter,Arial,sans-serif;letter-spacing:-.01em}
+.pin{--w:min(29.2vw,calc((100svh - 90px)*.77));position:sticky;top:0;height:100svh;min-height:560px;display:grid;place-items:center;overflow:hidden}
+.side{position:absolute;inset:0 6.2vw;display:flex;justify-content:space-between;align-items:center;margin:0;font:inherit;text-transform:none;color:#f1efea;opacity:calc((.78 - var(--s))*4)}
+.cat{grid-area:1/1;position:relative;width:var(--w);transform:translateX(calc(var(--d)*var(--s)*(100% - .5px)));will-change:transform}
+.cat:nth-of-type(1){--d:-1}.cat:nth-of-type(2){--d:0}.cat:nth-of-type(3){--d:1}
+.shot{display:block;aspect-ratio:.77;overflow:hidden;background:linear-gradient(115deg,#f6f4ef,#ebe7de 60%,#e0dacd)}
+.shot img{display:block;width:100%;height:100%;object-fit:contain;padding:0 7%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.shot .tee{padding:0;object-fit:cover}
+.cat:nth-of-type(1) .name{text-shadow:none}
+.shot .hood{padding:0;object-fit:cover}
+.cat:nth-of-type(2) .name{color:#fff}
+.shot .crew{padding:0;object-fit:cover}
+.cat:hover img{transform:scale(1.035)}
+.info{position:absolute;inset:0;padding:calc(var(--w)*.06);color:#14120e;opacity:var(--i)}
+.name{position:absolute;left:calc(var(--w)*.045);top:calc(var(--w)*.06);writing-mode:vertical-rl;transform:rotate(180deg);font-size:calc(var(--w)*.108);line-height:1.1;letter-spacing:-.04em}
+.go{position:absolute;left:calc(var(--w)*.06);bottom:calc(var(--w)*.06);padding:15px 32px;border-radius:4px;background:#14120e;color:#f1efea;font-size:16px;line-height:1.3;letter-spacing:0}
+@media(prefers-reduced-motion:reduce){.cats{height:auto}.side{opacity:0}.shot img{transition:none}}
+
+/* products with tabs */
+.goods{padding:clamp(72px,7vw,130px) 6.2vw clamp(88px,8.5vw,160px);background:#0d0c0b;font:500 16px/1.35 "Inter Tight",Inter,Arial,sans-serif}
+.head{display:flex;justify-content:space-between;align-items:center;gap:32px;margin-bottom:clamp(28px,2.6vw,44px)}
+.tabs{display:flex;gap:clamp(22px,2.4vw,42px)}
+.tabs button{padding:6px 0;font-size:clamp(26px,2.3vw,40px);line-height:1.15;letter-spacing:-.03em;color:#8a8579;transition:color .2s}
+.tabs button:hover{color:#cfccc5}
+.tabs [aria-selected=true]{color:#f1efea}
+.all{display:flex;align-items:center;gap:10px;white-space:nowrap;padding:8px 0;transition:color .25s}
+.all:hover{color:var(--gold)}
+.all svg{width:8px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.all:hover svg{transform:translateX(4px)}
+.list{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0;padding:0;list-style:none}
+.list[hidden]{display:none}
+.item{display:flex;flex-direction:column;height:100%;padding-bottom:26px;border-radius:18px;overflow:hidden;color:#f1efea;
+  background:radial-gradient(75% 52% at 50% 38%,#5a5751 0,#3a3833 55%,#282622 100%)}
+.pic{position:relative;display:block;aspect-ratio:1;margin-bottom:18px}
+.pic img{position:absolute;inset:0;width:100%;height:100%;padding:5% 5% 0;object-fit:contain;filter:url(#cut);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.pic .dark{filter:url(#cut-dark)}
+.pic .clear{padding:12% 11% 6%;filter:none}
+.pic .wide{padding:9% 8% 5%;object-fit:cover}
+.pic .full{padding:0;filter:none;object-fit:cover}
+.item:hover .pic img{transform:scale(1.045)}
+.tags{position:absolute;top:14px;left:14px;display:flex;gap:6px}
+.tags b{padding:4px 10px;border-radius:6px;background:var(--gold);color:#14120e;font-size:13px;font-weight:500}
+.tags .top{background:#14120e;color:#f3dca6}
+.pick{position:absolute;inset:auto 18px 0;padding:13px;border-radius:4px;background:#f1efea;color:#14120e;font-size:15px;text-align:center;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1),background .3s,color .3s,box-shadow .3s}
+.item:hover .pick,.item:focus-visible .pick{opacity:1;transform:none}
+.kind,.title,.cost{display:block;padding:0 26px}
+.kind{color:#b3aea3;font-size:14px}
+.title{margin:4px 0 8px;font-size:18px;line-height:1.25;letter-spacing:-.01em}
+.cost{margin-top:auto}
+/* cards rise in one after another, on first view and on each tab change */
+.goods.wait .list li{opacity:0}
+.goods.play .list li{animation:rise .5s cubic-bezier(0,0,.3,1) calc(var(--n)*100ms) both}
+@keyframes rise{from{opacity:0;transform:translateY(35px)}}
+@media(prefers-reduced-motion:reduce){.goods.play .list li{animation:none}.pic img,.pick{transition:none}}
+
+/* how it works: numbered steps on the left, a picture for each on the right.
+   Save photos as images/step-1.jpg to step-4.jpg and each covers its own panel by itself. */
+.how{padding:0 3.3vw clamp(88px,8.5vw,160px);background:#0d0c0b;color:#f1efea;font:500 clamp(16px,1.15vw,20px)/1.45 "Inter Tight",Inter,Arial,sans-serif}
+.guide{display:grid;grid-template-columns:1fr 1fr;height:clamp(580px,86svh,860px);border-radius:24px;overflow:hidden;background:#211d17}
+.walk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(26px,4.4vh,44px);padding:0 14.5%;text-align:center}
+.nums{display:flex;align-items:center;width:100%;margin:0;padding:0;list-style:none}
+.nums li+li{flex:1;display:flex;align-items:center}
+.nums li+li::before{content:"";flex:1;height:1px;background:linear-gradient(var(--gold),var(--gold)) 0/0 100% no-repeat,repeating-linear-gradient(90deg,#7d735f 0 3px,transparent 3px 6px);transition:background-size .6s cubic-bezier(.6,0,.2,1)}
+.nums li.done::before{background-size:100% 100%,auto}
+.nums li.done button{border-color:var(--gold)}
+.nums button{position:relative;width:44px;height:44px;border:1px solid #5b5344;border-radius:50%;color:#f1efea;font-size:16px;transition:background .4s,color .4s,border-color .4s}
+.nums button:hover{border-color:var(--gold)}
+.nums [aria-current]{background:var(--gold);border-color:var(--gold);color:#14120e}
+.steps{display:grid;width:100%}
+.steps>div{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.steps>.on{opacity:1;visibility:visible;transition:none}
+.steps small{font-size:16px;color:#d8b36a}
+.steps h2{margin:18px 0 16px;font:inherit;text-transform:none;font-size:clamp(34px,3.1vw,56px);line-height:1.08;letter-spacing:-.035em}
+.steps p{margin:0 auto;max-width:25em;min-height:2.9em;color:#c9c5bc;text-wrap:balance}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:clamp(24px,3.8vh,38px)}
+.tiles>*{display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:radial-gradient(#57534c,#36332d);transition:box-shadow .3s}
+.tiles a:hover,.tiles a:focus-visible{box-shadow:0 0 0 2px var(--gold)}
+.tiles img{display:block;width:100%;height:100%;object-fit:contain;padding:7%;filter:url(#cut-dark)}
+.tiles .bare{filter:none}
+.tiles .soft{filter:url(#cut)}
+.foil{background:linear-gradient(125deg,var(--a) 12%,var(--c) 34%,var(--a) 52%,var(--e) 74%,var(--a))!important}
+.turn{display:flex;gap:10px}
+.turn button{display:grid;place-items:center;width:52px;height:52px;border:1px solid #6b6250;border-radius:50%;transition:background .3s,color .3s,border-color .3s}
+.turn button:hover{background:var(--gold);border-color:var(--gold);color:#14120e}
+.turn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.views{position:relative;overflow:hidden;background:#15120e}
+.views>div{position:absolute;inset:0;overflow:hidden;background:var(--bg);visibility:hidden}
+.views>.was{visibility:visible;z-index:1}
+.views>.on{visibility:visible;z-index:2}
+.views img{position:absolute;left:50%;top:50%;width:var(--w);transform:translate(var(--x),var(--y));mix-blend-mode:multiply}
+.views .man{top:auto;bottom:0;mix-blend-mode:normal;filter:drop-shadow(0 0 40px #0006)}
+.views .photo{inset:0;width:100%;height:100%;object-fit:cover;transform:none;mix-blend-mode:normal}
+@media(prefers-reduced-motion:reduce){.steps>div,.nums li+li::before{transition:none}}
+
+/* the section plays by itself (.auto is set by the script): the ring round the current number is the timer */
+@property --turn{syntax:"<angle>";inherits:false;initial-value:0deg}
+.auto [aria-current]::after{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(var(--gold) var(--turn),#5b534480 0);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));animation:turn 5s linear forwards}
+.auto:not(.live) [aria-current]::after,.auto:has(.nums button:hover,.tiles a:hover,.turn button:hover,:focus-visible) [aria-current]::after{animation-play-state:paused}
+@keyframes turn{to{--turn:360deg}}
+.auto .steps>.on>:not(.tiles),.auto .steps>.on .tiles>*{animation:lift .7s cubic-bezier(.2,.7,.2,1) calc(.15s + var(--o,0)*80ms) both}
+.steps h2{--o:1}.steps p{--o:2}.tiles>*{--o:3}.tiles>:nth-child(2){--o:4}.tiles>:nth-child(3){--o:5}.tiles>:nth-child(4){--o:6}
+@keyframes lift{from{opacity:0;translate:0 28px}}
+.auto .views>.on{animation:wipe 1s cubic-bezier(.7,0,.2,1) both}
+@keyframes wipe{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+.auto .views>.on img{animation:settle 6s cubic-bezier(.1,.6,.3,1) both}
+/* zoom from the middle of the panel: each picture's own corner sits there */
+.views img{transform-origin:0 0}.views .man{transform-origin:0 100%}.views .photo{transform-origin:50% 50%}
+@keyframes settle{from{scale:1.16}}
+/* hold the first step until the section is on screen */
+.auto:not(.seen) :is(.steps *,.views *){animation-play-state:paused!important}
+
+/* outlined names, same build as the Carbon theme: thin outline, fills in on hover while a tilted picture appears */
+.names{padding:clamp(100px,9vw,170px) 0;background:#0d0c0b;overflow:hidden}
+.row{position:relative;z-index:0;display:flex;width:max-content;transition:.2s}
+.row:hover,.row:focus-within{z-index:1;transition-delay:.6s}
+.run{flex:none;display:flex;justify-content:space-around;gap:128px;min-width:100vw;padding-right:128px;animation:belt 60s linear infinite}
+.row:nth-child(odd) .run{animation-direction:reverse}
+.row:hover .run,.row:focus-within .run{animation-play-state:paused}
+.run a{position:relative;z-index:1;font:400 clamp(92px,8vw,150px)/1.22 "League Gothic",Impact,sans-serif;letter-spacing:.015em;text-transform:uppercase;white-space:nowrap;text-decoration:none}
+.thin{position:relative;color:#0d0c0b;-webkit-text-stroke:1px #a5987f}
+.solid{position:absolute;left:0;top:0;color:var(--gold);opacity:0;transition:.3s ease-in .3s}
+.run a:is(:hover,:focus-visible) .solid{opacity:1;transition-delay:0s}
+.snap{position:absolute;z-index:-1;left:50%;top:50%;display:grid;place-items:center;width:clamp(220px,17vw,300px);aspect-ratio:4/5;padding:14px;background:linear-gradient(125deg,#f7f4ee,#ddd6c8);opacity:0;pointer-events:none;transform:translate(-50%,-50%) rotate(13deg);transition:.6s ease-in}
+.snap img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.run a:is(:hover,:focus-visible) .snap{opacity:1;transition-delay:.6s}
+
+/* staggered pictures: big one low on the left, tall one high on the right */
+.duo{display:grid;grid-template-columns:41.4% 9.4% 38.9%;align-items:start;padding-top:clamp(40px,4vw,80px);background:#0d0c0b;font-family:Inter,Arial,sans-serif;overflow:hidden}
+.copy{padding:7.4vw 0 0 10.2vw}
+.copy h2{margin:0 0 20px;color:#f1efea;font:400 clamp(46px,4vw,78px)/1 "League Gothic",Impact,sans-serif;letter-spacing:.015em}
+.copy p{margin:0;color:#cfccc5;font-size:clamp(16px,1.15vw,20px);line-height:1.6;text-wrap:pretty}
+.copy div{margin-top:34px}
+.duo a{display:inline-block;padding:15px 32px;border-radius:4px;font:500 17px/1.2 "Inter Tight",Inter,Arial,sans-serif;text-decoration:none}
+.plate{overflow:hidden}
+.plate img{display:block;width:100%;height:100%;object-fit:cover;animation:drift 16s ease-in-out infinite alternate}
+.low{margin-top:6.6vw;aspect-ratio:7/10}
+.high{aspect-ratio:4/5}
+.low img{animation-direction:alternate-reverse}
+@keyframes drift{to{scale:1.08}}
+.upright{align-self:end;justify-self:center;display:flex;align-items:center;gap:16px;margin:0;color:#cfccc5;font-size:14px;letter-spacing:.02em;writing-mode:vertical-rl;rotate:180deg}
+.upright::before{content:"";width:1px;height:56px;background:var(--gold)}
+/* rise in on scroll, like the intro */
+:is(.copy>*,.plate,.upright){transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1)}
+.copy>:nth-child(2){transition-delay:.1s}.copy>:nth-child(3){transition-delay:.2s}
+.hold:is(.copy>*,.plate,.upright){opacity:0;translate:0 40px}
+@media(prefers-reduced-motion:reduce){.run,.plate img{animation:none}.row{overflow-x:auto;width:auto}}
+
+/* story: a small rounded window grows to the full screen, then the text lifts in. --g = grow 0-1, --t = text 0-1.
+   Save a wide photo as images/story.jpg and it covers the garment line-up by itself. */
+.story{--g:1;--t:1;height:200vh;background:#0d0c0b;color:#fff;font:500 clamp(16px,1.15vw,20px)/1.5 "Inter Tight",Inter,Arial,sans-serif}
+.stage{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden}
+.scene{position:absolute;inset:0;overflow:hidden;clip-path:inset(calc(20%*(1 - var(--g))) calc(35%*(1 - var(--g))) 0 round calc(18px*(1 - var(--g))));
+  background:radial-gradient(48% 62% at 50% 40%,#a37a3a 0,#5d4623 42%,#2a2115 74%,#15120e 100%)}
+.scene canvas{position:absolute;left:var(--l);top:var(--y);width:calc(var(--w)*1.2);transform:translate(-50%,-8.333%);margin-top:0;will-change:transform}
+.scene img{position:absolute;left:var(--l);top:var(--y);width:var(--w);transform:translateX(-50%);filter:brightness(var(--b,1)) drop-shadow(0 1.4vw 1.8vw #000a)}
+.scene .cut{filter:url(#cut) brightness(var(--b,1)) drop-shadow(0 1.4vw 1.8vw #000a)}
+.scene .deep{filter:url(#cut-dark) brightness(var(--b,1))}
+.scene .photo{inset:0;width:100%;height:100%;object-fit:cover;transform:none;filter:none}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,#120e0ad9 0,#120e0ab3 24%,#120e0a66 38%,#120e0a1f 50%,#120e0a00 60%),linear-gradient(0deg,#120e0a80,#120e0a00 34%);opacity:var(--t)}
+.tale{position:absolute;left:6.2vw;bottom:clamp(48px,8.5vh,96px);width:min(600px,33vw);opacity:var(--t);transform:translateY(calc(10vh*(1 - var(--t))))}
+.tale h2{margin:0;font:inherit;text-transform:none;font-size:clamp(36px,3.5vw,64px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+.tale p{margin:22px 0 32px;color:#e4e0d8;text-wrap:pretty}
+.tale a{display:inline-block;padding:15px 32px;border-radius:4px;background:#f1efea;color:#14120e;font-size:16px;line-height:1.3}
+@media(prefers-reduced-motion:reduce){.story{height:auto}.stage{position:relative}}
+
+/* questions */
+.faq{display:grid;grid-template-columns:27fr 59fr;column-gap:4.4vw;align-items:start;padding:clamp(88px,8.5vw,160px) 6.2vw clamp(96px,9.5vw,180px);background:#0d0c0b;color:#f1efea;font:500 clamp(16px,1.15vw,20px)/1.45 "Inter Tight",Inter,Arial,sans-serif;interpolate-size:allow-keywords}
+.ask{position:sticky;top:clamp(48px,7vh,90px)}
+.ask h2{margin:0;font:inherit;text-transform:none;font-size:clamp(38px,3.7vw,68px);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
+.ask p{margin:26px 0 34px;max-width:24em;color:#b3aea3;text-wrap:pretty}
+.ask a{display:inline-block;padding:15px 32px;border-radius:4px;background:#f1efea;color:#14120e;font-size:16px;line-height:1.3}
+.faq details{border-bottom:1px solid #35312a;transition:border-color .35s}
+.faq details[open]{border-color:var(--gold)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:32px;padding:clamp(24px,2.1vw,38px) 0;list-style:none;cursor:pointer;font-size:clamp(20px,1.75vw,31px);line-height:1.2;letter-spacing:-.015em;transition:color .25s}
+.faq details:first-of-type summary{padding-top:.35em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--gold)}
+.faq summary i{position:relative;flex:none;width:18px;height:18px}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;inset:8px 0;background:currentColor;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.faq summary i::after{transform:rotate(90deg)}
+.faq details[open] i{color:var(--gold)}
+.faq details[open] i::after{transform:none}
+.faq details p{margin:0;max-width:42em;padding:0 60px clamp(28px,2.4vw,42px) 0;color:#c9c5bc;text-wrap:pretty}
+.faq details a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+.faq details::details-content{height:0;overflow:clip;opacity:0;transition:height .4s cubic-bezier(.2,.7,.2,1),opacity .3s,content-visibility .4s allow-discrete}
+.faq details[open]::details-content{height:auto;opacity:1}
+@media(prefers-reduced-motion:reduce){.faq details::details-content,.faq summary i::after{transition:none}}
+
+/* newsletter banner: images/banner-hoodies-front.webp. The photo is light, with the hoodies on the right, so the text is dark and sits on the left. */
+.join,.foot{font:500 16px/1.4 "Inter Tight",Inter,Arial,sans-serif}
+.join h2,.foot h2,.foot h3{margin:0;font:inherit;text-transform:none}
+.join{height:100svh;min-height:600px;display:grid;place-items:center start;padding:0 6.2vw;color:#14120e;
+  background:url(images/banner-hoodies-front.webp) right center/cover no-repeat,#e8c780}
+/* the text column stops short of the first hoodie on squarer screens */
+.join div{width:clamp(260px,93.8vw - 106.5svh - 24px,min(520px,33vw))}
+.join :focus-visible{outline-color:#14120e}
+.join h2{color:inherit;font-size:clamp(24px,1.9vw,32px);line-height:1.15;letter-spacing:-.02em}
+.join p{margin:12px 0 0}
+.line{display:flex;margin-top:36px;border-bottom:1px solid #14120e80;transition:border-color .3s}
+.line:focus-within{border-color:#14120e}
+.line input{flex:1;min-width:0;height:52px;padding:0;border:0;outline:0;background:none;color:inherit;font:inherit}
+.join ::placeholder{color:#14120eb3;opacity:1}
+.line button{padding:0 4px 0 20px;font-size:14px;font-weight:700;transition:opacity .2s}
+.line button:hover{opacity:.6}
+.join .said,.foot .said{min-height:1.4em;margin:12px 0 0;font-size:14px;color:#f0d8a4}
+.join .said{color:inherit}
+
+/* footer */
+.foot{background:#0d0c0b;color:#cfccc5;padding:clamp(56px,5vw,84px) 6.2vw 32px;font-size:15px}
+.foot .mark{display:block;width:clamp(200px,15vw,250px);margin:0 auto clamp(56px,5vw,84px)}
+.foot .mark img{display:block;width:100%;height:auto}
+.cols{display:grid;grid-template-columns:1.35fr 2.9fr 1.55fr;gap:clamp(36px,4vw,76px)}
+.cols address{margin-top:18px;font-style:normal;color:#a5a29b}
+.cols p{margin:0;max-width:19em}
+.links{display:flex;justify-content:space-between;gap:20px}
+.links h3{margin-bottom:12px;color:var(--gold)}
+.links a{display:block;padding:6px 0;white-space:nowrap;transition:color .2s}
+.links a:hover{color:#f3dca6}
+.foot form h2{margin-bottom:16px;color:#f1efea;font-size:18px;line-height:1.2}
+.foot input{display:block;width:100%;height:48px;padding:0 16px;border:1px solid #3a362e;border-radius:3px;background:none;color:#fff;font:inherit}
+.foot input:focus{outline:0;border-color:var(--gold)}
+.foot ::placeholder{color:#a5a29b;opacity:1}
+.foot form button{width:100%;height:48px;margin-top:12px;border-radius:4px;background:var(--gold);color:#12100c}
+.legal{margin:clamp(48px,4.5vw,76px) 0 0;padding-top:24px;border-top:1px solid #26231e;font-size:14px;color:#a5a29b}
+
+nav a{white-space:nowrap}
+@media(max-width:1340px){nav{gap:16px;font-size:14px}nav a[aria-current]{display:none}}
+@media(max-width:1000px){nav{display:none}header{grid-template-columns:1fr auto}}
+@media(max-width:900px) and (max-aspect-ratio:1/1){
+  .hero>*{--u:1.65cqw}
+  .word{top:14.5cqh;font-size:27cqh}
+  .model{height:auto;top:21cqh;bottom:25cqh;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
+  .card{top:29cqh}
+  .new{right:3%;bottom:38%}
+  .script{top:57cqh;font-size:10.5cqw;-webkit-text-stroke-width:.8px}
+  .sub{top:66cqh}
+  .note{bottom:4cqh;width:36cqw}
+  .deal{bottom:4cqh;width:44cqw;padding:18px 18px 12px}
+}
+
+/* Buttons: copied from Innova Web Studios .themeBtn (assets/css/style.css).
+   The circle grows 6x while its anchor point moves from the middle to the top, so a wave of the button color
+   rises through the button and sinks away, leaving the outline and a moving arrow.
+   --back = color behind the button, --line = outline and text on hover */
+:where(.go,.pick,.tale a,.duo a,.mid a,.ask a,.foot form button,#search button){--back:#0d0c0b;--line:#f1efea;--drain:transparent;--fill:var(--gold);--text:#14120e}
+.go,.pick{--back:#1c1915;--drain:#1c1915;--fill:#0d0c0b;--text:#f1efea;--wave:var(--gold)}
+#search button{--back:#17130d}
+:is(.tale a,.duo a,.mid a,.ask a,.foot form button,#search button){position:relative}
+:is(.go,.pick,.tale a,.duo a,.mid a,.ask a,.foot form button,#search button){overflow:hidden;isolation:isolate;background:var(--drain);color:var(--text);letter-spacing:.01em;transition:color .3s ease-in-out,box-shadow .3s ease-in-out,opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1)}
+/* the fill sits above the circle, as it does on the original */
+:is(.go,.pick,.tale a,.duo a,.mid a,.ask a,.foot form button,#search button)::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill);transition:background .3s ease-in-out}
+:is(.go,.pick,.tale a,.duo a,.mid a,.ask a,.foot form button,#search button)::before{content:"";position:absolute;left:35%;bottom:-120%;width:60px;height:60px;background-color:var(--wave,var(--fill));border:6px solid var(--back);box-shadow:0 0 0 6px rgba(255,255,255,.1);border-radius:50%;transition:.75s ease;z-index:-2}
+:is(.go,.pick,.tale a,.duo a,.mid a,.ask a,.foot form button,#search button):is(:hover,:focus-visible),:is(.cat:focus-visible .go,.item:focus-visible .pick){color:var(--line);box-shadow:0 0 0 2px var(--line)}
+:is(.go,.pick,.tale a,.duo a,.mid a,.ask a,.foot form button,#search button):is(:hover,:focus-visible)::after,:is(.cat:focus-visible .go,.item:focus-visible .pick)::after{background:transparent}
+:is(.go,.pick,.tale a,.duo a,.mid a,.ask a,.foot form button,#search button):is(:hover,:focus-visible)::before,:is(.cat:focus-visible .go,.item:focus-visible .pick)::before{transform:scale(var(--grow,6));transform-origin:center top}
+/* wide buttons, as on the Innova quote form */
+.go,.pick,.foot form button{--grow:10}
+:is(.pick,.foot form button)::before{left:calc(50% - 36px)}
+:is(.go,.pick,.tale a,.duo a,.mid a,.ask a,.foot form button,#search button) i{display:inline-block;width:.95em;height:.95em;margin-left:.5em;vertical-align:-.12em;background:currentColor;transform:rotate(-45deg) translateX(0);transition:transform .5s ease;
+  -webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;
+  --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 8h13M9 2.5 14.5 8 9 13.5'/%3E%3C/svg%3E")}
+:is(.go,.pick,.tale a,.duo a,.mid a,.ask a,.foot form button,#search button):is(:hover,:focus-visible) i,:is(.cat:focus-visible .go,.item:focus-visible .pick) i{transform:rotate(0) translateX(5px);animation:arrow 1s .5s infinite alternate}
+@keyframes arrow{from{transform:rotate(0) translateX(5px)}to{transform:rotate(0) translateX(10px)}}
+@media(prefers-reduced-motion:reduce){:is(.go,.pick,.tale a,.duo a,.mid a,.ask a,.foot form button,#search button)::before,:is(.go,.pick,.tale a,.duo a,.mid a,.ask a,.foot form button,#search button) i{transition:none;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="frame">
+  <section class="hero" aria-label="Introduction">
+    <header>
+      <nav aria-label="Main">
+        <a href="javascript:void(0)" aria-current="page">Home</a>
+        <a href="javascript:void(0)">T-shirts</a>
+        <a href="javascript:void(0)">Hoodies</a>
+        <a href="javascript:void(0)">Sweatshirts</a>
+        <a href="javascript:void(0)">Custom</a>
+      </nav>
+      <a class="logo" href="javascript:void(0)"><img src="https://vegasprintcollective.com/wp-content/uploads/2024/09/logo.png" width="291" height="84" alt="Vegas Print Collective"></a>
+      <div class="icons">
+        <button data-panel="search" aria-label="Search" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="M16 16l5.5 5.5"/></svg></button>
+        <button data-panel="favs" aria-label="Favourites" aria-expanded="false" aria-controls="favs"><svg viewBox="0 0 24 24"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.5A5 5 0 0 1 12 6.5a5 5 0 0 1 9.5 2c0 3.5-2.5 7-9.5 12z"/></svg></button>
+        <a class="acct" href="javascript:void(0)" aria-label="My account"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4.5"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7z"/></svg></a>
+        <a href="javascript:void(0)" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 9h14l1 12H4zM8.5 11V7a3.5 3.5 0 0 1 7 0v4"/></svg></a>
+      </div>
+    </header>
+    <form id="search" class="drop" role="search" action="javascript:void(0)" method="get" hidden>
+      <input type="hidden" name="post_type" value="product">
+      <input id="q" type="search" name="s" placeholder="Search hoodies, tees, sweatshirts" aria-label="Search products" required>
+      <button>Search <i></i></button>
+    </form>
+    <div id="favs" class="drop" hidden>
+      <p>No favourites yet.</p>
+      <a href="javascript:void(0)">Browse all products</a>
+    </div>
+
+    <h1 aria-label="Vegas Print: custom made">
+      <span class="word" id="word" aria-hidden="true"><span>Vegas Print</span></span>
+      <span class="script" aria-hidden="true"><span>Custom</span><span>Made</span></span>
+    </h1>
+    <p class="sub">Created for you.</p>
+
+    <div class="card"><img src="images/card.jpg" width="900" height="1298" alt="Black hoodie with a black and white knit mask graphic"><span class="new">New</span></div>
+    <div class="model"><img src="images/model.png" width="520" height="1164" alt="Model in a black cap and an oversized black hoodie with a knit mask graphic"></div>
+
+    <div class="note">
+      <h2>Made to order</h2>
+      <p>Your design on luxury blanks, printed for one shirt or a bulk run.</p>
+    </div>
+
+    <a class="deal" href="javascript:void(0)">
+      <h2>Bundle<br>and save</h2>
+      <p>$10 off 3 shirts, $15 off 4 or more.</p>
+      <span class="more">Shop the tees <svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="12"/><path d="M9 13h8M14 10l3 3-3 3"/></svg></span>
+    </a>
+  </section>
+</div>
+
+<section class="intro">
+  <div class="mid">
+    <p class="marks"><span>[Las Vegas]</span> <span>[Made to order]</span></p>
+    <h2>Custom prints on luxury blanks</h2>
+    <p>Bring your own artwork or pick one of our Vegas tees. Order a single piece or a bulk run.</p>
+    <div><a href="javascript:void(0)">Start your design <i></i></a></div>
+  </div>
+  <div class="belt">
+    <ul><li>T-shirts</li><li>Hoodies</li><li>Sweatshirts</li><li>Luxury blanks</li><li>Made to order</li><li>Direct to garment</li><li>Single or bulk</li><li>Las Vegas</li></ul>
+    <ul aria-hidden="true"><li>T-shirts</li><li>Hoodies</li><li>Sweatshirts</li><li>Luxury blanks</li><li>Made to order</li><li>Direct to garment</li><li>Single or bulk</li><li>Las Vegas</li></ul>
+    <ul aria-hidden="true"><li>T-shirts</li><li>Hoodies</li><li>Sweatshirts</li><li>Luxury blanks</li><li>Made to order</li><li>Direct to garment</li><li>Single or bulk</li><li>Las Vegas</li></ul>
+  </div>
+</section>
+
+<section class="cats" id="cats" aria-label="Shop by category">
+  <div class="pin">
+    <h2 class="side"><span>Shop by</span><span>category</span></h2>
+    <a class="cat" href="javascript:void(0)">
+      <span class="shot"><img class="tee" src="images/tees.webp" width="896" height="1115" alt="Washed charcoal and dusty pink Vegas Print Collective graphic T-shirts laid flat"></span>
+      <span class="info"><span class="name">T-shirts</span><span class="go">Shop T-shirts <i></i></span></span>
+    </a>
+    <a class="cat" href="javascript:void(0)">
+      <span class="shot"><img class="hood" src="images/hoodies-rack.webp" width="895" height="1120" alt="Black and cream graphic hoodies hanging on a black clothing rack against a teal backdrop"></span>
+      <span class="info"><span class="name">Hoodies</span><span class="go">Shop hoodies <i></i></span></span>
+    </a>
+    <a class="cat" href="javascript:void(0)">
+      <span class="shot"><img class="crew" src="images/sweatshirts.webp" width="893" height="1120" alt="Teal and black sweatshirts hanging on a wooden ladder beside a leather tote, with the words Soft. Warm. Yours."></span>
+      <span class="info"><span class="name">Sweatshirts</span><span class="go">Shop sweatshirts <i></i></span></span>
+    </a>
+  </div>
+</section>
+
+<!-- Hides the plain white background baked into some product photos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="cut" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -14 -14 -14 41.4 0"/>
+  <feMorphology operator="dilate" radius="3"/><feMorphology operator="erode" radius="4"/><feGaussianBlur stdDeviation=".5" result="m"/>
+  <feComposite in="SourceGraphic" in2="m" operator="in"/>
+</filter><filter id="cut-dark" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -40 -40 -40 119.6 0"/>
+  <feMorphology operator="dilate" radius="1"/><feMorphology operator="erode" radius="3"/><feGaussianBlur stdDeviation=".5" result="m"/>
+  <feComposite in="SourceGraphic" in2="m" operator="in"/>
+</filter></svg>
+
+<section class="goods" id="goods" aria-label="Products">
+  <div class="head">
+    <div class="tabs" role="tablist" aria-label="Product lists">
+      <button role="tab" id="tab-new" aria-controls="list-new" aria-selected="true">New in</button>
+      <button role="tab" id="tab-best" aria-controls="list-best" aria-selected="false" tabindex="-1">Best sellers</button>
+      <button role="tab" id="tab-warm" aria-controls="list-warm" aria-selected="false" tabindex="-1">Hoodies &amp; sweatshirts</button>
+    </div>
+    <a class="all" href="javascript:void(0)">Shop all products <svg viewBox="0 0 10 14"><path d="M2 2l5 5-5 5"/></svg></a>
+  </div>
+  <ul class="list" role="tabpanel" id="list-new" aria-labelledby="tab-new">
+      <li style="--n:0"><a class="item" href="javascript:void(0)">
+        <span class="pic"><img class="full" src="images/card-sga-mvp.webp" alt="" loading="lazy"><span class="tags"><b>New</b></span><span class="pick">Choose options <i></i></span></span>
+        <span class="kind">T-shirt</span><span class="title">Shai Gilgeous-Alexander MVP Tee</span><span class="cost">$25.00</span>
+      </a></li>
+      <li style="--n:1"><a class="item" href="javascript:void(0)">
+        <span class="pic"><img class="full" src="images/card-millionaire.webp" alt="" loading="lazy"><span class="tags"><b>New</b></span><span class="pick">Choose options <i></i></span></span>
+        <span class="kind">T-shirt</span><span class="title">The Millionaire Next Door Tee</span><span class="cost">$25.00</span>
+      </a></li>
+      <li style="--n:2"><a class="item" href="javascript:void(0)">
+        <span class="pic"><img class="full" src="images/card-cosmic-kids.webp" alt="" loading="lazy"><span class="tags"><b>New</b></span><span class="pick">Choose options <i></i></span></span>
+        <span class="kind">Toddler T-shirt</span><span class="title">Cosmic Kids Toddler Tee</span><span class="cost">$25.00</span>
+      </a></li>
+      <li style="--n:3"><a class="item" href="javascript:void(0)">
+        <span class="pic"><img class="full" src="images/card-cowboy-carter.webp" alt="" loading="lazy"><span class="tags"><b>New</b></span><span class="pick">Choose options <i></i></span></span>
+        <span class="kind">T-shirt</span><span class="title">Cowboy Carter Tee (Red Logo)</span><span class="cost">$25.00</span>
+      </a></li>
+      <li style="--n:4"><a class="item" href="javascript:void(0)">
+        <span class="pic"><img class="full" src="images/card-sza.webp" alt="" loading="lazy"><span class="tags"><b>New</b></span><span class="pick">Choose options <i></i></span></span>
+        <span class="kind">T-shirt</span><span class="title">SZA Retro Tee</span><span class="cost">$25.00</span>
+      </a></li>
+      <li style="--n:5"><a class="item" href="javascript:void(0)">
+        <span class="pic"><img class="full" src="images/card-haliburton.webp" alt="" loading="lazy"><span class="tags"><b>New</b></span><span class="pick">Choose options <i></i></span></span>
+        <span class="kind">T-shirt</span><span class="title">Tyrese Haliburton Indiana Pacers Tee</span><span class="cost">$25.00</span>
+      </a></li>
+      <li style="--n:6"><a class="item" href="javascript:void(0)">
+        <span class="pic"><img class="full" src="images/card-lost.webp" alt="" loading="lazy"><span class="tags"><b>New</b></span><span class="pick">Choose options <i></i></span></span>
+        <span class="kind">T-shirt</span><span class="title">Lost: Hell Is Empty Vintage Tee</span><span class="cost">$25.00</span>
+      </a></li>
+      <li style="--n:7"><a class="item" href="javascript:void(0)">
+        <span class="pic"><img class="full" src="images/card-kobe.webp" alt="" loading="lazy"><span class="tags"><b>New</b></span><span class="pick">Choose options <i></i></span></span>
+        <span class="kind">T-shirt</span><span class="title">Kobe Bean 8/24</span><span class="cost">$25.00</span>
+      </a></li>
+  </ul>
+  <ul class="list" role="tabpanel" id="list-best" aria-labelledby="tab-best" hidden>
+      <li style="--n:0"><a class="item" href="javascript:void(0)">
+        <span class="pic"><img class="full" src="images/card-gnx.webp" alt="" loading="lazy"><span class="pick">Choose options <i></i></span></span>
+        <span class="kind">T-shirt</span><span class="title">Kendrick Lamar GNX T-Shirt</span><span class="cost">$25.00</span>
+      </a></li>
+      <li style="--n:1"><a class="item" href="javascript:void(0)">
+        <span class="pic"><img class="full" src="images/card-last-shot.webp" alt="" loading="lazy"><span class="pick">Choose options <i></i></span></span>
+        <span class="kind">Sweatshirt</span><span class="title">The Last Shot Crewneck</span><span class="cost">$50.00</span>
+      </a></li>
+      <li style="--n:2"><a class="item" href="javascript:void(0)">
+        <span class="pic"><img class="full" src="images/card-sga-mvp.webp" alt="" loading="lazy"><span class="pick">Choose options <i></i></span></span>
+        <span class="kind">T-shirt</span><span class="title">Shai Gilgeous-Alexander MVP Tee</span><span class="cost">$25.00</span>
+      </a></li>
+      <li style="--n:3"><a class="item" href="javascript:void(0)">
+        <span class="pic"><img class="full" src="images/card-haliburton.webp" alt="" loading="lazy"><span class="pick">Choose options <i></i></span></span>
+        <span class="kind">T-shirt</span><span class="title">Tyrese Haliburton Indiana Pacers Tee</span><span class="cost">$25.00</span>
+      </a></li>
+      <li style="--n:4"><a class="item" href="javascript:void(0)">
+        <span class="pic"><img class="full" src="images/card-sza.webp" alt="" loading="lazy"><span class="pick">Choose options <i></i></span></span>
+        <span class="kind">T-shirt</span><span class="title">SZA Retro Tee</span><span class="cost">$25.00</span>
+      </a></li>
+      <li style="--n:5"><a class="item" href="javascript:void(0)">
+        <span class="pic"><img class="full" src="images/card-cowboy-carter.webp" alt="" loading="lazy"><span class="pick">Choose options <i></i></span></span>
+        <span class="kind">T-shirt</span><span class="title">Cowboy Carter Tee (Red Logo)</span><span class="cost">$25.00</span>
+      </a></li>
+      <li style="--n:6"><a class="item" href="javascript:void(0)">
+        <span class="pic"><img class="full" src="images/card-lost.webp" alt="" loading="lazy"><span class="pick">Choose options <i></i></span></span>
+        <span class="kind">T-shirt</span><span class="title">Lost: Hell Is Empty Vintage Tee</span><span class="cost">$25.00</span>
+      </a></li>
+      <li style="--n:7"><a class="item" href="javascript:void(0)">
+        <span class="pic"><img class="full" src="images/card-millionaire.webp" alt="" loading="lazy"><span class="pick">Choose options <i></i></span></span>
+        <span class="kind">T-shirt</span><span class="title">The Millionaire Next Door Tee</span><span class="cost">$25.00</span>
+      </a></li>
+  </ul>
+  <ul class="list" role="tabpanel" id="list-warm" aria-labelledby="tab-warm" hidden>
+      <li style="--n:0"><a class="item" href="javascript:void(0)">
+        <span class="pic"><img class="full" src="images/card-guardian.webp" alt="" loading="lazy"><span class="pick">Choose options <i></i></span></span>
+        <span class="kind">Hoodie</span><span class="title">Guardian Energy Hoodie</span><span class="cost">$60.00</span>
+      </a></li>
+      <li style="--n:1"><a class="item" href="javascript:void(0)">
+        <span class="pic"><img class="full" src="images/card-no-love-lost.webp" alt="" loading="lazy"><span class="pick">Choose options <i></i></span></span>
+        <span class="kind">Hoodie</span><span class="title">No Love Lost Hoodie</span><span class="cost">$50.00</span>
+      </a></li>
+      <li style="--n:2"><a class="item" href="javascript:void(0)">
+        <span class="pic"><img class="full" src="images/card-jesus-saves.webp" alt="" loading="lazy"><span class="pick">Choose options <i></i></span></span>
+        <span class="kind">Hoodie</span><span class="title">Jesus Saves Love Heals Hoodie</span><span class="cost">$50.00</span>
+      </a></li>
+      <li style="--n:3"><a class="item" href="javascript:void(0)">
+        <span class="pic"><img class="full" src="images/card-ransom.webp" alt="" loading="lazy"><span class="pick">Choose options <i></i></span></span>
+        <span class="kind">Sweatshirt</span><span class="title">Ransom Note Sweatshirt</span><span class="cost">$50.00</span>
+      </a></li>
+      <li style="--n:4"><a class="item" href="javascript:void(0)">
+        <span class="pic"><img class="full" src="images/card-last-shot.webp" alt="" loading="lazy"><span class="pick">Choose options <i></i></span></span>
+        <span class="kind">Sweatshirt</span><span class="title">The Last Shot Crewneck</span><span class="cost">$50.00</span>
+      </a></li>
+      <li style="--n:5"><a class="item" href="javascript:void(0)">
+        <span class="pic"><img class="full" src="images/card-future-leader.webp" alt="" loading="lazy"><span class="pick">Choose options <i></i></span></span>
+        <span class="kind">Toddler sweatshirt</span><span class="title">Future Leader Toddler Crewneck</span><span class="cost">$25.00</span>
+      </a></li>
+      <li style="--n:6"><a class="item" href="javascript:void(0)">
+        <span class="pic"><img class="full" src="images/card-yonce.webp" alt="" loading="lazy"><span class="pick">Choose options <i></i></span></span>
+        <span class="kind">Hoodie</span><span class="title">Yonce The Ski-Mask Way</span><span class="cost">$50.00</span>
+      </a></li>
+      <li style="--n:7"><a class="item" href="javascript:void(0)">
+        <span class="pic"><img class="full" src="images/card-pac.webp" alt="" loading="lazy"><span class="pick">Choose options <i></i></span></span>
+        <span class="kind">Hoodie</span><span class="title">Pac Hoodie</span><span class="cost">$50.00</span>
+      </a></li>
+  </ul>
+</section>
+
+<section class="how" id="how" aria-label="How custom printing works">
+  <div class="guide">
+    <div class="walk">
+      <ol class="nums">
+        <li><button type="button" aria-label="Step 1: Pick your piece" aria-current=step>1</button></li>
+        <li><button type="button" aria-label="Step 2: Send your design">2</button></li>
+        <li><button type="button" aria-label="Step 3: Choose the finish">3</button></li>
+        <li><button type="button" aria-label="Step 4: Printed to order">4</button></li>
+      </ol>
+      <div class="steps" aria-live="polite">
+        <div class=on><small>Step 01</small><h2>Pick your piece</h2><p>Start with a tee like this soft pink one, or choose a hoodie or sweatshirt, on a luxury blank in the size and color you want.</p><div class="tiles"><a href="javascript:void(0)" aria-label="Bubble Gum Rihanna T-Shirt" style="background:url(images/card-rihanna.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="Cosmic Kids Toddler Tee" style="background:url(images/card-cosmic-kids.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="Cowboy Carter Tee (Red Logo)" style="background:url(images/card-cowboy-carter.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="Kendrick Lamar GNX T-Shirt" style="background:url(images/card-gnx.webp) 50% 50% / 112% no-repeat"></a></div></div>
+        <div><small>Step 02</small><h2>Send your design</h2><p>Share an idea, like this bold “Nice to Meet You” front print, and tell us where it goes: front, back or both sides, regular or oversize.</p><div class="tiles"><a href="javascript:void(0)" aria-label="Nice to Meet You Tee" style="background:url(images/card-nice.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="The Millionaire Next Door Tee" style="background:url(images/card-millionaire.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="SZA Retro Tee" style="background:url(images/card-sza.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="Kobe Bean 8/24" style="background:url(images/card-kobe.webp) 50% 50% / 112% no-repeat"></a></div></div>
+        <div><small>Step 03</small><h2>Choose the finish</h2><p>Go with regular or ultra vibrant ink, like the full-color back print on this washed black sweatshirt, or add a metallic finish in gold, silver, red, blue or green.</p><div class="tiles"><a href="javascript:void(0)" aria-label="Back print close up" style="background:#e6e6e4 url(images/step-3-full.jpg) 23.5% 54.0% / 506% no-repeat"></a><a href="javascript:void(0)" aria-label="Back view" style="background:#e6e6e4 url(images/step-3-full.jpg) 17.5% 25.4% / 419% no-repeat"></a><a href="javascript:void(0)" aria-label="Front view" style="background:#e6e6e4 url(images/step-3-full.jpg) 100.0% 36.7% / 180% no-repeat"></a><a href="javascript:void(0)" aria-label="Front chest print" style="background:#e6e6e4 url(images/step-3-full.jpg) 78.6% 35.1% / 467% no-repeat"></a></div></div>
+        <div><small>Step 04</small><h2>Printed to order</h2><p>Like this “Not From Argentina, Con Amor” back print, every piece is hand-made to order in Las Vegas, whether you need one shirt or a bulk run.</p><div class="tiles"><a href="javascript:void(0)" aria-label="Not From Argentina Con Amor Tee" style="background:url(images/card-argentina.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="Guardian Energy Hoodie" style="background:url(images/card-guardian.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="The Last Shot Crewneck" style="background:url(images/card-last-shot.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="Jesus Saves Love Heals Hoodie" style="background:url(images/card-jesus-saves.webp) 50% 50% / 112% no-repeat"></a></div></div>
+      </div>
+      <div class="turn">
+        <button type="button" aria-label="Previous step"><svg viewBox="0 0 20 20"><path d="M12 4.5 6.5 10l5.5 5.5"/></svg></button>
+        <button type="button" aria-label="Next step"><svg viewBox="0 0 20 20"><path d="M8 4.5 13.5 10 8 15.5"/></svg></button>
+      </div>
+    </div>
+    <div class="views" aria-hidden="true">
+      <div class=on style="--bg:radial-gradient(60% 55% at 50% 42%,#c08d3c,#6b4a1c 62%,#33240f)"><img class="man" style="--w:min(54%,calc(clamp(580px,86svh,860px)*.5));--x:-50%;--y:20%" src="images/model.png" alt=""><img class="photo" src="images/step-1.jpg" alt="" style="object-fit:contain;background:#e3e3e3" onerror="this.remove()"></div>
+      <div style="--bg:linear-gradient(125deg,#e9d6b0,#c9a66a)"><img style="--w:168%;--x:-52%;--y:-46%" src="https://vegasprintcollective.com/wp-content/uploads/2026/08/VPC-Summerlin-Back.png" alt="" loading="lazy"><img class="photo" src="images/step-2-full.jpg" alt="Man in a Nice to Meet You T-shirt and black trousers under the words Shop the Look"></div>
+      <div style="--bg:linear-gradient(125deg,#f2dfb4,#cfa95f)"><img style="--w:168%;--x:-50.5%;--y:-50%" src="https://vegasprintcollective.com/wp-content/uploads/2026/08/LV-VPC-Mock--scaled.png" alt="" loading="lazy"><img class="photo" src="images/step-3-full.jpg" alt="Washed black sweatshirt with a car print on the back, shown on a model from four angles"></div>
+      <div style="--bg:linear-gradient(125deg,#efe4cd,#cdb88f)"><img style="--w:215%;--x:-50.5%;--y:-47%" src="https://vegasprintcollective.com/wp-content/uploads/2026/08/Vegas-Print-Collective-IG-edit-House-Back-of-Shirt.png" alt="" loading="lazy"><img class="photo" src="images/step-4.jpg" alt="Cream T-shirt with a Not From Argentina, Con Amor back print, laid on a mustard armchair" onerror="this.remove()"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Outlined names that slide past: rows go right, left, right, left. The script adds the second copy of each row. -->
+<section class="names" aria-label="Popular pieces and services">
+  <div class="row"><div class="run">
+    <a href="javascript:void(0)"><span class="snap"><img src="https://vegasprintcollective.com/wp-content/uploads/2026/08/Vegas-Print-Collective-IG-edit-House-Back-of-Shirt-600x750.png" alt="" loading="lazy"></span><span class="thin">Original House Tee</span><span class="solid" aria-hidden="true">Original House Tee</span></a>
+    <a href="javascript:void(0)"><span class="snap"><img src="https://vegasprintcollective.com/wp-content/uploads/2026/08/VPC-Summerlin-Back-600x600.png" alt="" loading="lazy"></span><span class="thin">Summerlin Tee</span><span class="solid" aria-hidden="true">Summerlin Tee</span></a>
+    <a href="javascript:void(0)"><span class="snap"><img src="https://vegasprintcollective.com/wp-content/uploads/2024/12/VPC-RANSOM-LETTER-MOCK-BACK-600x468.png" alt="" loading="lazy"></span><span class="thin">Ransom Note Sweatshirt</span><span class="solid" aria-hidden="true">Ransom Note Sweatshirt</span></a>
+    <a href="javascript:void(0)"><span class="snap"><img src="https://vegasprintcollective.com/wp-content/uploads/2026/02/mock-for-webiste-768x768.png" alt="" loading="lazy"></span><span class="thin">Guardian Energy Hoodie</span><span class="solid" aria-hidden="true">Guardian Energy Hoodie</span></a>
+  </div></div>
+  <div class="row"><div class="run">
+    <a href="javascript:void(0)"><span class="snap"><img src="https://vegasprintcollective.com/wp-content/uploads/2026/07/black-WWF-Mock-for-site--600x600.png" alt="" loading="lazy"></span><span class="thin">Vintage Wrestling Tee</span><span class="solid" aria-hidden="true">Vintage Wrestling Tee</span></a>
+    <a href="javascript:void(0)"><span class="snap"><img src="https://vegasprintcollective.com/wp-content/uploads/2026/08/LV-VPC-Mock--1024x1024.png" alt="" loading="lazy"></span><span class="thin">Custom Printing</span><span class="solid" aria-hidden="true">Custom Printing</span></a>
+    <a href="javascript:void(0)"><span class="snap"><img src="https://vegasprintcollective.com/wp-content/uploads/2024/12/No-love-Lost-Mock-Front-600x600.png" alt="" loading="lazy"></span><span class="thin">No Love Lost Hoodie</span><span class="solid" aria-hidden="true">No Love Lost Hoodie</span></a>
+    <a href="javascript:void(0)"><span class="snap"><img src="https://vegasprintcollective.com/wp-content/uploads/2026/08/Tequila-Back-of-Shirt--600x600.png" alt="" loading="lazy"></span><span class="thin">Tequila With Your Friends</span><span class="solid" aria-hidden="true">Tequila With Your Friends</span></a>
+  </div></div>
+  <div class="row"><div class="run">
+    <a href="javascript:void(0)"><span class="snap"><img src="https://vegasprintcollective.com/wp-content/uploads/2026/08/VPC-Summerlin-Back-600x600.png" alt="" loading="lazy"></span><span class="thin">Las Vegas</span><span class="solid" aria-hidden="true">Las Vegas</span></a>
+    <a href="javascript:void(0)"><span class="snap"><img src="https://vegasprintcollective.com/wp-content/uploads/2025/10/Jesus-Saves-600x471.png" alt="" loading="lazy"></span><span class="thin">Jesus Saves Hoodie</span><span class="solid" aria-hidden="true">Jesus Saves Hoodie</span></a>
+    <a href="javascript:void(0)"><span class="snap"><img src="https://vegasprintcollective.com/wp-content/uploads/2025/04/1985-AJ1-Sweatshirt-Black-Mock-600x600.png" alt="" loading="lazy"></span><span class="thin">Luxury Blanks</span><span class="solid" aria-hidden="true">Luxury Blanks</span></a>
+    <a href="javascript:void(0)"><span class="snap"><img src="https://vegasprintcollective.com/wp-content/uploads/2025/01/black-shirt-back-rather-be-running-mock-600x429.png" alt="" loading="lazy"></span><span class="thin">Rather Be Running Tee</span><span class="solid" aria-hidden="true">Rather Be Running Tee</span></a>
+  </div></div>
+  <div class="row"><div class="run">
+    <a href="javascript:void(0)"><span class="snap"><img src="https://vegasprintcollective.com/wp-content/uploads/2026/08/Argentina-Back-600x750.png" alt="" loading="lazy"></span><span class="thin">Direct to Garment</span><span class="solid" aria-hidden="true">Direct to Garment</span></a>
+    <a href="javascript:void(0)"><span class="snap"><img src="https://vegasprintcollective.com/wp-content/uploads/2024/12/Bulls-Jazz-Mock-Finals-600x429.png" alt="" loading="lazy"></span><span class="thin">The Last Shot Tee</span><span class="solid" aria-hidden="true">The Last Shot Tee</span></a>
+    <a href="javascript:void(0)"><span class="snap"><img src="images/hoodie.webp" alt="" loading="lazy"></span><span class="thin">Hoodies</span><span class="solid" aria-hidden="true">Hoodies</span></a>
+    <a href="javascript:void(0)"><span class="snap"><img src="https://vegasprintcollective.com/wp-content/uploads/2026/08/Millionaire-Mock-600x600.png" alt="" loading="lazy"></span><span class="thin">Millionaire Next Door Tee</span><span class="solid" aria-hidden="true">Millionaire Next Door Tee</span></a>
+  </div></div>
+</section>
+
+<section class="duo">
+  <div class="left">
+    <div class="copy">
+      <h2>Belly: Tommy and Sincere</h2>
+      <p>A hip-hop culture tee with a bold Belly graphic. Made from heavyweight 270 GSM, 100% USA cotton, pigment dyed for a rich vintage color, with a relaxed, oversized fit.</p>
+      <div><a href="javascript:void(0)">Shop the tee <i></i></a></div>
+    </div>
+    <div class="plate low"><img src="images/jesus-hoodie.webp" width="864" height="1152" alt="Model wearing a washed charcoal hoodie with a crowned Jesus graphic and Jesus Saves, Love Heals sleeve lettering" loading="lazy"></div>
+  </div>
+  <p class="upright">Printed to order</p>
+  <div class="plate high"><img src="images/belly-tee.webp" width="864" height="1152" alt="Model wearing a washed charcoal Belly graphic T-shirt against an orange backdrop" style="object-position:50% 0;transform-origin:50% 0" loading="lazy"></div>
+</section>
+
+<section class="story" id="story">
+  <div class="stage">
+    <div class="scene" aria-hidden="true">
+      <img class="cut deep" style="--l:9%;--y:21%;--w:34vw;--b:.5" src="https://vegasprintcollective.com/wp-content/uploads/2025/10/Jesus-Saves-1024x803.png" alt="">
+      <img style="--l:91%;--y:20%;--w:34vw;--b:.5" src="https://vegasprintcollective.com/wp-content/uploads/2024/12/VPC-RANSOM-LETTER-MOCK-BACK.png" alt="">
+      <img class="cut" style="--l:28%;--y:9%;--w:38vw;--b:.8" src="https://vegasprintcollective.com/wp-content/uploads/2026/08/LV-VPC-Mock--1024x1024.png" alt="">
+      <img class="cut" style="--l:73%;--y:9%;--w:38vw;--b:.8" src="https://vegasprintcollective.com/wp-content/uploads/2026/08/VPC-Summerlin-Back-1024x1024.png" alt="">
+      <img style="--l:50%;--y:23%;--w:33vw" src="images/hoodie.webp" alt="">
+      <img class="photo" src="images/story.jpg" alt="" onerror="this.remove()">
+    </div>
+    <div class="shade"></div>
+    <div class="tale">
+      <h2>Hand-made to order on luxury blanks</h2>
+      <p>Every piece starts with the highest-grade luxury blanks, never the standard low-cost kind. We also work with local schools, charities, youth organizations and homeless shelters to provide clothing and team shirts for people in need.</p>
+      <a href="javascript:void(0)">Read our story <i></i></a>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="ask">
+    <h2>Questions before you order</h2>
+    <p>Quick answers about our blanks, printing and custom orders. For anything else, just ask us.</p>
+    <a href="javascript:void(0)">Contact us <i></i></a>
+  </div>
+  <div>
+    <details name="faq" open><summary>Can I order just one shirt?<i></i></summary><p>Yes. We print single pieces and bulk orders, so you can order one shirt for yourself or a full run for a team, event or business.</p></details>
+    <details name="faq"><summary>Can you print my own design?<i></i></summary><p>Yes. Send your idea through the <a href="javascript:void(0)">custom printing form</a>. You can choose the size, color, front or back print, print size, ink and finish, including gold and silver metallic.</p></details>
+    <details name="faq"><summary>What are the T-shirts made of?<i></i></summary><p>Most of our tees are heavyweight 100% cotton with a vintage wash and a relaxed, oversized fit. Fabric and sizes vary by design, so check the product page before you order.</p></details>
+    <details name="faq"><summary>How should I wash my shirt?<i></i></summary><p>Machine wash cold with similar colors, then tumble dry on low.</p></details>
+    <details name="faq"><summary>Where are your shirts printed?<i></i></summary><p>Our designs are created and printed in Las Vegas, Nevada. Each piece is made to order.</p></details>
+  </div>
+</section>
+
+<section class="join">
+  <div>
+    <h2>Be the first to know</h2>
+    <p>Subscribe to hear about new designs and offers.</p>
+    <form data-news>
+      <span class="line"><input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required><button>Subscribe</button></span>
+      <p class="said" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="foot">
+  <a class="mark" href="javascript:void(0)"><img src="https://vegasprintcollective.com/wp-content/uploads/2024/09/logo.png" width="291" height="84" alt="Vegas Print Collective"></a>
+  <div class="cols">
+    <div>
+      <p>Custom apparel on luxury blanks, printed to order as single pieces or in bulk.</p>
+      <address>7181 N Hualapai Way 130 757<br>Las Vegas, NV 89166</address>
+    </div>
+    <div class="links">
+      <div><h3>Shop</h3><a href="javascript:void(0)">T-shirts</a><a href="javascript:void(0)">Hoodies</a><a href="javascript:void(0)">Sweatshirts</a><a href="javascript:void(0)">All products</a></div>
+      <div><h3>Company</h3><a href="javascript:void(0)">About us</a><a href="javascript:void(0)">Contact us</a><a href="javascript:void(0)">My account</a></div>
+      <div><h3>Services</h3><a href="javascript:void(0)">Custom printing</a><a href="javascript:void(0)">Direct to garment</a></div>
+      <div><h3>Socials</h3><a href="https://www.instagram.com/vegasprintcollective/">Instagram</a><a href="https://www.facebook.com/vegasprintcollective">Facebook</a><a href="https://www.pinterest.com/vegasprintcollective/">Pinterest</a></div>
+      <div><h3>Legal</h3><a href="javascript:void(0)">Privacy policy</a><a href="javascript:void(0)">Terms and conditions</a></div>
+    </div>
+    <form data-news>
+      <h2>Subscribe to our newsletter</h2>
+      <input type="email" name="email" placeholder="Your email" aria-label="Your email" autocomplete="email" required>
+      <button>Subscribe <i></i></button>
+      <p class="said" role="status"></p>
+    </form>
+  </div>
+  <p class="legal">© 2026 Vegas Print Collective. All rights reserved.</p>
+</footer>
+<script>
+{
+  /* Keep the big word margin to margin: narrow the letters first, then the size, then add spacing. */
+  const h = document.getElementById('word'), s = h.firstElementChild;
+  const fit = () => {
+    h.style.fontSize = ''; s.style.letterSpacing = '0'; h.style.fontStretch = '100%';
+    const W = h.clientWidth, over = () => s.offsetWidth > W;
+    for (let w = 100; w > 75 && over(); w--) h.style.fontStretch = w - 1 + '%';
+    if (over()) h.style.fontSize = parseFloat(getComputedStyle(h).fontSize) * W / s.offsetWidth * .995 + 'px';
+    s.style.letterSpacing = (W - s.offsetWidth) / 10.5 + 'px';
+  };
+  new ResizeObserver(fit).observe(h);
+  document.fonts.ready.then(fit);
+
+  /* Search and favourites: one open at a time; Escape or a click outside closes them. */
+  const btns = [...document.querySelectorAll('[data-panel]')];
+  const show = id => btns.forEach(b => {
+    const on = b.dataset.panel === id;
+    document.getElementById(b.dataset.panel).hidden = !on;
+    b.setAttribute('aria-expanded', on);
+  });
+  btns.forEach(b => b.addEventListener('click', () => {
+    show(b.getAttribute('aria-expanded') === 'true' ? '' : b.dataset.panel);
+    if (!document.getElementById('search').hidden) document.getElementById('q').focus();
+  }));
+  addEventListener('keydown', e => { if (e.key === 'Escape') show(''); });
+  addEventListener('click', e => { if (!e.target.closest('[data-panel], .drop')) show(''); });
+
+  /* Product tabs: click, or arrow keys when a tab is focused. */
+  const goods = document.getElementById('goods'), tabs = [...goods.querySelectorAll('[role=tab]')];
+  const listOf = b => document.getElementById(b.getAttribute('aria-controls'));
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* second copy of each row of outlined names, so the loop has no gap */
+  document.querySelectorAll('.names .run').forEach(run => {
+    if (still) return;
+    const twin = run.cloneNode(true);
+    twin.setAttribute('aria-hidden', 'true');
+    twin.querySelectorAll('a').forEach(a => a.tabIndex = -1);
+    run.after(twin);
+  });
+  if (!still) {
+    const rise = new IntersectionObserver(list => list.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.remove('hold'); rise.unobserve(e.target); }
+    }), { threshold: .15 });
+    document.querySelectorAll('.copy > *, .plate, .upright').forEach(el => { el.classList.add('hold'); rise.observe(el); });
+  }
+
+  const intro = document.querySelector('.intro');
+  if (!still) {
+    intro.classList.add('wait');
+    new IntersectionObserver(([e], io) => {
+      if (e.isIntersecting) { intro.classList.remove('wait'); io.disconnect(); }
+    }, { threshold: .3 }).observe(intro);
+  }
+  let shown = listOf(tabs[0]), timer = 0;
+  /* The old list sinks and fades out, then the new list lifts in while its cards rise one by one. */
+  const pickTab = t => {
+    tabs.forEach(b => { b.setAttribute('aria-selected', b === t); b.tabIndex = b === t ? 0 : -1; });
+    clearTimeout(timer);
+    shown.getAnimations().forEach(a => a.cancel());
+    const next = listOf(t);
+    if (next === shown) return;
+    const low = { transform: 'translateY(20px)', opacity: 0 }, set = { transform: 'none', opacity: 1 };
+    const swap = () => {
+      shown.getAnimations().forEach(a => a.cancel());
+      shown.hidden = true; next.hidden = false; shown = next;
+      if (!still) next.animate([low, set], { duration: 300, easing: 'ease' });
+    };
+    if (still) return swap();
+    shown.animate([set, low], { duration: 300, easing: 'ease', fill: 'forwards' });
+    timer = setTimeout(swap, 300);
+  };
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => pickTab(b));
+    b.addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (d) { const t = tabs[(i + d + tabs.length) % tabs.length]; pickTab(t); t.focus(); }
+    });
+  });
+  goods.classList.add('wait');
+  new IntersectionObserver(([e], o) => {
+    if (e.isIntersecting) { goods.classList.replace('wait', 'play'); o.disconnect(); }
+  }, { rootMargin: '0px 0px -18% 0px' }).observe(goods);
+
+  /* Newsletter is not connected to a mailing list yet, so say so instead of pretending. */
+  document.querySelectorAll('[data-news]').forEach(f => f.addEventListener('submit', e => {
+    e.preventDefault();
+    f.querySelector('.said').textContent = 'Sign-ups open when the new site goes live.';
+  }));
+
+  /* How it works: numbers and arrows change the step; the arrows loop round. */
+  const how = document.getElementById('how'), nums = [...how.querySelectorAll('.nums button')];
+  const steps = [...how.querySelectorAll('.steps > div')], views = [...how.querySelectorAll('.views > div')];
+  let at = 0;
+  const showStep = n => {
+    n = (n + nums.length) % nums.length;
+    if (n === at) return;
+    views.forEach((v, i) => v.classList.toggle('was', i === at));
+    at = n;
+    nums.forEach((b, i) => {
+      i === at ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
+      b.parentNode.classList.toggle('done', i <= at);
+    });
+    [steps, views].forEach(set => set.forEach((d, i) => d.classList.toggle('on', i === at)));
+  };
+  /* Plays by itself while on screen; it waits while the visitor points at a number, tile or arrow. */
+  if (!still) {
+    how.classList.add('auto');
+    how.querySelector('.steps').removeAttribute('aria-live');
+    how.addEventListener('animationend', e => { if (e.animationName === 'turn') showStep(at + 1); });
+    new IntersectionObserver(([e]) => {
+      how.classList.toggle('live', e.isIntersecting);
+      if (e.isIntersecting) how.classList.add('seen');
+    }, { threshold: .35 }).observe(how);
+  }
+  nums.forEach((b, i) => b.addEventListener('click', () => showStep(i)));
+  how.querySelectorAll('.turn button').forEach((b, i) => b.addEventListener('click', () => showStep(at + (i ? 1 : -1))));
+
+  /* Story window: grows from when it enters until 20% of a screen after it locks, then the text comes in over the next 30%. */
+  const story = document.getElementById('story');
+  if (!still) {
+    const clamp = n => Math.min(1, Math.max(0, n)).toFixed(4);
+    const grow = () => {
+      const p = -story.getBoundingClientRect().top / innerHeight;
+      story.style.setProperty('--g', clamp((p + 1) / 1.2));
+      story.style.setProperty('--t', clamp((p - .2) / .3));
+    };
+    addEventListener('scroll', grow, { passive: true });
+    addEventListener('resize', grow);
+    grow();
+  }
+
+  /* Draw each garment and its effects once, so the browser does not redo them on every scroll step. */
+  document.querySelectorAll('.scene img:not(.photo)').forEach(async img => {
+    try {
+      if (!img.complete) await new Promise((ok, no) => { img.onload = ok; img.onerror = no; });
+      const k = devicePixelRatio, w = img.clientWidth * k, h = img.clientHeight * k, c = document.createElement('canvas'), x = c.getContext('2d');
+      if (!w || !('filter' in x)) return;
+      c.width = w * 1.2; c.height = h * 1.2; c.style.cssText = img.style.cssText;
+      const cut = document.createElement('canvas'), y = cut.getContext('2d');
+      cut.width = w; cut.height = h;
+      if (img.classList.contains('cut')) y.filter = img.classList.contains('deep') ? 'url(#cut-dark)' : 'url(#cut)';
+      y.drawImage(img, 0, 0, w, h);
+      x.filter = `brightness(${img.style.getPropertyValue('--b') || 1}) drop-shadow(0 ${w * .04}px ${w * .05}px #000a)`;
+      x.drawImage(cut, w * .1, h * .1);
+      img.replaceWith(c);
+    } catch {}
+  });
+
+  /* Category cards follow the scroll with a soft lag. */
+  const cats = document.getElementById('cats');
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    const part = (p, a, b) => { const t = Math.min(1, Math.max(0, (p - a) / (b - a))); return t * t * (3 - 2 * t); };
+    /* 0 = section enters at the bottom of the screen, 1 = it locks in place, 2 = it lets go */
+    const goal = () => Math.min(2, Math.max(0, 1 - cats.getBoundingClientRect().top / innerHeight));
+    let now = goal(), busy = false, last = 0;
+    const paint = () => {
+      cats.style.setProperty('--s', part(now, .2, 1.5).toFixed(4));
+      cats.style.setProperty('--i', part(now, 1.42, 1.7).toFixed(3));
+    };
+    const step = t => {
+      const k = 1 - Math.exp(-Math.max(1, t - last) / 130); last = t;
+      const d = goal() - now;
+      busy = Math.abs(d) > .0005;
+      now += busy ? d * k : d;
+      paint();
+      if (busy) requestAnimationFrame(step);
+    };
+    const wake = () => { if (!busy) { busy = true; last = performance.now(); requestAnimationFrame(step); } };
+    addEventListener('scroll', wake, { passive: true });
+    addEventListener('resize', wake);
+    paint();
+  }
+}
+</script>
+</body>
+</html>
