@@ -7,7 +7,7 @@
 <meta name="description" content="Custom T-shirts, hoodies and sweatshirts from Las Vegas, printed on luxury blanks and made to order.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic:wdth@75..100&family=Rock+Salt&family=Inter:wght@400;500&family=Inter+Tight:wght@500&family=Lato:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic:wdth@75..100&family=Playfair+Display:ital@1&family=Rock+Salt&family=Inter:wght@400;500&family=Inter+Tight:wght@500&family=Lato:wght@400;700&display=swap">
 <style>
 :root{color-scheme:dark;--gold:#d6a23a;--text:#e9e7e2;--soft:#a5a29b}
 *{box-sizing:border-box;min-width:0}
@@ -65,9 +65,12 @@ nav a:hover,nav a[aria-current]{font-weight:700}
 h1{margin:0;font-weight:400}
 .word{position:absolute;z-index:1;top:23cqh;left:var(--x);right:var(--x);font:400 43cqh/.72 "League Gothic",Impact,sans-serif;white-space:nowrap;text-transform:uppercase}
 /* Big word: grey letters with a slow gold light passing over them, then a rest. */
+/* second word, spread so COL and VE show and the model and card hide the rest (sized in cqh, like the model) */
+.word.second{top:57cqh;left:calc(50cqw - 36cqh);right:calc(50cqw - 48.5cqh);font-size:18cqh}
+.word.second span{-webkit-text-stroke:.022em transparent}
 .word span{position:relative;display:inline-block;padding:.05em 0;margin:-.05em 0;color:transparent;
   background:linear-gradient(#5e5c58 12%,#4b4945 45%,#22211f 96%);-webkit-background-clip:text;background-clip:text}
-.word span::after{content:"Vegas Print";position:absolute;inset:0;padding:inherit;
+.word span::after{content:attr(data-text);position:absolute;inset:0;padding:inherit;
   background:linear-gradient(105deg,#d6a23a00 40%,#b98a3e8c 45%,#e3bd74 49.5%,#f0d8a4 50.5%,#e3bd74 51.5%,#b98a3e8c 56%,#d6a23a00 61%) 100% 0/250% 100% no-repeat;
   -webkit-background-clip:text;background-clip:text;
   -webkit-mask:linear-gradient(#000 38%,rgba(0,0,0,.25) 68%,transparent 92%);mask:linear-gradient(#000 38%,rgba(0,0,0,.25) 68%,transparent 92%);
@@ -96,25 +99,23 @@ h2{margin:0 0 10px;font:400 max(24px,calc(var(--u)*2.1))/1.02 "League Gothic",Im
 .more svg{width:26px;height:26px;fill:none;stroke:var(--gold);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
 
 /* statement under the hero */
-.intro{padding:clamp(88px,8vw,150px) 0 clamp(34px,3vw,56px);background:#0d0c0b;text-align:center;font-family:Inter,Arial,sans-serif;overflow:hidden}
+.intro{padding:clamp(48px,4.5vw,80px) 0 clamp(20px,2vw,32px);background:#0d0c0b;text-align:center;font-family:Inter,Arial,sans-serif;overflow:hidden}
 .mid{padding:0 6.2vw}
 .mid>*{margin:0}
-.mid .marks{color:var(--gold);font-size:13px;letter-spacing:.22em;text-transform:uppercase}
-.marks span{margin:0 .5em}
-.mid h2{margin:26px 0 22px;color:#f1efea;font:400 clamp(52px,4.8vw,92px)/1 "League Gothic",Impact,sans-serif;letter-spacing:.015em}
-.mid p:not(.marks){color:#cfccc5;font-size:clamp(16px,1.15vw,20px);line-height:1.5}
+.mid h2{margin:0 0 22px;color:#f1efea;font:400 clamp(52px,4.8vw,92px)/1 "League Gothic",Impact,sans-serif;letter-spacing:.015em}
+.mid p{max-width:72em;margin-inline:auto;color:#cfccc5;font-size:clamp(16px,1.15vw,20px);line-height:1.65;text-wrap:balance}
 .mid div{margin-top:36px}
 .mid a{display:inline-block;padding:15px 32px;border-radius:4px;font:500 17px/1.2 "Inter Tight",Inter,Arial,sans-serif;text-decoration:none}
 /* the moving line: three equal copies, each slides by its own width, so the loop has no seam */
-.belt{display:flex;width:max-content;margin-top:clamp(80px,7.5vw,140px)}
-.belt ul{flex:none;display:flex;justify-content:space-around;min-width:100vw;margin:0;padding:0;list-style:none;animation:belt 32s linear infinite}
+.belt{display:flex;width:max-content;margin-top:clamp(40px,3.6vw,64px)}
+.belt ul{flex:none;display:flex;justify-content:space-around;min-width:100vw;margin:0;padding:0;list-style:none;animation:belt 44s linear infinite}
 .belt li{display:flex;align-items:center;color:#cfccc5;font-size:15px;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
 .belt li::after{content:"";width:5px;height:5px;margin:0 54px;border-radius:50%;background:var(--gold)}
 .belt:hover ul{animation-play-state:paused}
 @keyframes belt{to{transform:translateX(-100%)}}
 /* the text rises in when it comes on screen (.wait is set by the script) */
 .mid>*{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1)}
-.mid>:nth-child(2){transition-delay:.1s}.mid>:nth-child(3){transition-delay:.2s}.mid>:nth-child(4){transition-delay:.3s}
+.mid>:nth-child(2){transition-delay:.1s}.mid>:nth-child(3){transition-delay:.2s}
 .wait .mid>*{opacity:0;translate:0 26px}
 @media(prefers-reduced-motion:reduce){.belt ul{animation:none}}
 
@@ -138,7 +139,7 @@ h2{margin:0 0 10px;font:400 max(24px,calc(var(--u)*2.1))/1.02 "League Gothic",Im
 @media(prefers-reduced-motion:reduce){.cats{height:auto}.side{opacity:0}.shot img{transition:none}}
 
 /* products with tabs */
-.goods{padding:clamp(72px,7vw,130px) 6.2vw clamp(88px,8.5vw,160px);background:#0d0c0b;font:500 16px/1.35 "Inter Tight",Inter,Arial,sans-serif}
+.goods{padding:clamp(44px,4vw,72px) 6.2vw clamp(48px,4.5vw,80px);background:#0d0c0b;font:500 16px/1.35 "Inter Tight",Inter,Arial,sans-serif}
 .head{display:flex;justify-content:space-between;align-items:center;gap:32px;margin-bottom:clamp(28px,2.6vw,44px)}
 .tabs{display:flex;gap:clamp(22px,2.4vw,42px)}
 .tabs button{padding:6px 0;font-size:clamp(26px,2.3vw,40px);line-height:1.15;letter-spacing:-.03em;color:#8a8579;transition:color .2s}
@@ -176,7 +177,7 @@ h2{margin:0 0 10px;font:400 max(24px,calc(var(--u)*2.1))/1.02 "League Gothic",Im
 
 /* how it works: numbered steps on the left, a picture for each on the right.
    Save photos as images/step-1.jpg to step-4.jpg and each covers its own panel by itself. */
-.how{padding:0 3.3vw clamp(88px,8.5vw,160px);background:#0d0c0b;color:#f1efea;font:500 clamp(16px,1.15vw,20px)/1.45 "Inter Tight",Inter,Arial,sans-serif}
+.how{padding:0 3.3vw clamp(48px,4.5vw,80px);background:#0d0c0b;color:#f1efea;font:500 clamp(16px,1.15vw,20px)/1.45 "Inter Tight",Inter,Arial,sans-serif}
 .guide{display:grid;grid-template-columns:1fr 1fr;height:clamp(580px,86svh,860px);border-radius:24px;overflow:hidden;background:#211d17}
 .walk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(26px,4.4vh,44px);padding:0 14.5%;text-align:center;background:url(images/guide-bg.png) center/cover}
 .nums{display:flex;align-items:center;width:100%;margin:0;padding:0;list-style:none}
@@ -200,7 +201,9 @@ h2{margin:0 0 10px;font:400 max(24px,calc(var(--u)*2.1))/1.02 "League Gothic",Im
 .tiles .bare{filter:none}
 .tiles .soft{filter:url(#cut)}
 .foil{background:linear-gradient(125deg,var(--a) 12%,var(--c) 34%,var(--a) 52%,var(--e) 74%,var(--a))!important}
-.turn{display:flex;gap:10px}
+.turn{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%}
+.turn div{display:flex;gap:10px}
+.turn .go{position:relative;bottom:auto;left:auto;font-size:17px;line-height:1.2;white-space:nowrap;text-decoration:none}
 .turn button{display:grid;place-items:center;width:52px;height:52px;border:1px solid #6b6250;border-radius:50%;transition:background .3s,color .3s,border-color .3s}
 .turn button:hover{background:var(--gold);border-color:var(--gold);color:#14120e}
 .turn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -217,7 +220,7 @@ h2{margin:0 0 10px;font:400 max(24px,calc(var(--u)*2.1))/1.02 "League Gothic",Im
 @property --turn{syntax:"<angle>";inherits:false;initial-value:0deg}
 .auto [aria-current]::after{content:"";position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(var(--gold) var(--turn),#5b534480 0);
   -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));mask:radial-gradient(closest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));animation:turn 5s linear forwards}
-.auto:not(.live) [aria-current]::after,.auto:has(.nums button:hover,.tiles a:hover,.turn button:hover,:focus-visible) [aria-current]::after{animation-play-state:paused}
+.auto:not(.live) [aria-current]::after,.auto:has(.nums button:hover,.tiles a:hover,.turn :is(a,button):hover,:focus-visible) [aria-current]::after{animation-play-state:paused}
 @keyframes turn{to{--turn:360deg}}
 .auto .steps>.on>:not(.tiles),.auto .steps>.on .tiles>*{animation:lift .7s cubic-bezier(.2,.7,.2,1) calc(.15s + var(--o,0)*80ms) both}
 .steps h2{--o:1}.steps p{--o:2}.tiles>*{--o:3}.tiles>:nth-child(2){--o:4}.tiles>:nth-child(3){--o:5}.tiles>:nth-child(4){--o:6}
@@ -232,7 +235,7 @@ h2{margin:0 0 10px;font:400 max(24px,calc(var(--u)*2.1))/1.02 "League Gothic",Im
 .auto:not(.seen) :is(.steps *,.views *){animation-play-state:paused!important}
 
 /* outlined names, same build as the Carbon theme: thin outline, fills in on hover while a tilted picture appears */
-.names{padding:clamp(100px,9vw,170px) 0;background:#0d0c0b;overflow:hidden}
+.names{padding:clamp(52px,4.5vw,84px) 0;background:#0d0c0b;overflow:hidden}
 .row{position:relative;z-index:0;display:flex;width:max-content;transition:.2s}
 .row:hover,.row:focus-within{z-index:1;transition-delay:.6s}
 .run{flex:none;display:flex;justify-content:space-around;gap:128px;min-width:100vw;padding-right:128px;animation:belt 60s linear infinite}
@@ -246,26 +249,17 @@ h2{margin:0 0 10px;font:400 max(24px,calc(var(--u)*2.1))/1.02 "League Gothic",Im
 .snap img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 .run a:is(:hover,:focus-visible) .snap{opacity:1;transition-delay:.6s}
 
-/* staggered pictures: big one low on the left, tall one high on the right */
-.duo{display:grid;grid-template-columns:41.4% 9.4% 38.9%;align-items:start;padding-top:clamp(40px,4vw,80px);background:#0d0c0b;font-family:Inter,Arial,sans-serif;overflow:hidden}
-.copy{padding:7.4vw 0 0 10.2vw}
-.copy h2{margin:0 0 20px;color:#f1efea;font:400 clamp(46px,4vw,78px)/1 "League Gothic",Impact,sans-serif;letter-spacing:.015em}
-.copy p{margin:0;color:#cfccc5;font-size:clamp(16px,1.15vw,20px);line-height:1.6;text-wrap:pretty}
-.copy div{margin-top:34px}
-.duo a{display:inline-block;padding:15px 32px;border-radius:4px;font:500 17px/1.2 "Inter Tight",Inter,Arial,sans-serif;text-decoration:none}
-.plate{overflow:hidden}
-.plate img{display:block;width:100%;height:100%;object-fit:cover;animation:drift 16s ease-in-out infinite alternate}
-.low{margin-top:6.6vw;aspect-ratio:7/10}
-.high{aspect-ratio:4/5}
-.low img{animation-direction:alternate-reverse}
-@keyframes drift{to{scale:1.08}}
-.upright{align-self:end;justify-self:center;display:flex;align-items:center;gap:16px;margin:0;color:#cfccc5;font-size:14px;letter-spacing:.02em;writing-mode:vertical-rl;rotate:180deg}
-.upright::before{content:"";width:1px;height:56px;background:var(--gold)}
-/* rise in on scroll, like the intro */
-:is(.copy>*,.plate,.upright){transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1)}
-.copy>:nth-child(2){transition-delay:.1s}.copy>:nth-child(3){transition-delay:.2s}
-.hold:is(.copy>*,.plate,.upright){opacity:0;translate:0 40px}
-@media(prefers-reduced-motion:reduce){.run,.plate img{animation:none}.row{overflow-x:auto;width:auto}}
+/* services: three tall photo panels side by side */
+.serve{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#f1efea}
+.panel{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100svh;min-height:600px;max-height:1000px;padding:0 24px clamp(36px,6vh,64px);overflow:hidden;isolation:isolate;color:#fff;text-align:center;font-family:"Inter Tight",Inter,Arial,sans-serif}
+.panel>.art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:scale 1.2s cubic-bezier(.2,.7,.2,1)}
+.panel:hover>.art{scale:1.06}
+/* soft fade behind the heading and button, so they read on any photo */
+.panel::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0d0c0bb8 0,#0d0c0b99 16%,#0d0c0b5c 30%,#0d0c0b1f 43%,#0d0c0b00 56%),#0000001f}
+.panel h2{margin:0 0 26px;font:500 clamp(26px,2.3vw,44px)/1.2 "Inter Tight",Inter,Arial,sans-serif;text-transform:none;letter-spacing:-.02em;text-wrap:balance}
+.panel em{font-family:"Playfair Display",Georgia,serif;font-weight:400;letter-spacing:0}
+.panel a{display:inline-block;min-width:224px;padding:15px 32px;border-radius:4px;font:500 17px/1.2 "Inter Tight",Inter,Arial,sans-serif;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.run{animation:none}.row{overflow-x:auto;width:auto}.panel>.art{transition:none}}
 
 /* story: a small rounded window grows to the full screen, then the text lifts in. --g = grow 0-1, --t = text 0-1.
    Save a wide photo as images/story.jpg and it covers the garment line-up by itself. */
@@ -286,7 +280,7 @@ h2{margin:0 0 10px;font:400 max(24px,calc(var(--u)*2.1))/1.02 "League Gothic",Im
 @media(prefers-reduced-motion:reduce){.story{height:auto}.stage{position:relative}}
 
 /* questions */
-.faq{display:grid;grid-template-columns:27fr 59fr;column-gap:4.4vw;align-items:start;padding:clamp(88px,8.5vw,160px) 6.2vw clamp(96px,9.5vw,180px);background:#0d0c0b;color:#f1efea;font:500 clamp(16px,1.15vw,20px)/1.45 "Inter Tight",Inter,Arial,sans-serif;interpolate-size:allow-keywords}
+.faq{display:grid;grid-template-columns:27fr 59fr;column-gap:4.4vw;align-items:start;padding:clamp(48px,4.5vw,84px) 6.2vw clamp(52px,5vw,92px);background:#0d0c0b;color:#f1efea;font:500 clamp(16px,1.15vw,20px)/1.45 "Inter Tight",Inter,Arial,sans-serif;interpolate-size:allow-keywords}
 .ask{position:sticky;top:clamp(48px,7vh,90px)}
 .ask h2{margin:0;font:inherit;text-transform:none;font-size:clamp(38px,3.7vw,68px);line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
 .ask p{margin:26px 0 34px;max-width:24em;color:#b3aea3;text-wrap:pretty}
@@ -351,6 +345,7 @@ nav a{white-space:nowrap}
 @media(max-width:900px) and (max-aspect-ratio:1/1){
   .hero>*{--u:1.65cqw}
   .word{top:14.5cqh;font-size:27cqh}
+  .word.second{display:none}
   .model{height:auto;top:21cqh;bottom:25cqh;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
   .card{top:29cqh}
   .new{right:3%;bottom:38%}
@@ -364,26 +359,30 @@ nav a{white-space:nowrap}
    The circle grows 6x while its anchor point moves from the middle to the top, so a wave of the button color
    rises through the button and sinks away, leaving the outline and a moving arrow.
    --back = color behind the button, --line = outline and text on hover */
-:where(.go,.pick,.tale a,.duo a,.mid a,.ask a,.foot form button,#search button){--back:#0d0c0b;--line:#f1efea;--drain:transparent;--fill:var(--gold);--text:#14120e}
-.go,.pick{--back:#1c1915;--drain:#1c1915;--fill:#0d0c0b;--text:#f1efea;--wave:var(--gold)}
+:where(.go,.pick,.tale a,.panel a,.mid a,.ask a,.foot form button,#search button){--back:#0d0c0b;--line:#f1efea;--drain:transparent;--fill:var(--gold);--text:#14120e}
+/* shop, story, custom design and service buttons: a gold wave on hover, on a solid back so photos never show through */
+.go,.pick,.tale a,.panel a{--back:#1c1915;--drain:#1c1915;--fill:#0d0c0b;--text:#f1efea;--wave:var(--gold)}
+/* the story button is gold so it shows on the dark floor; the service buttons get a thin black border */
+.tale a{--fill:var(--gold);--text:#14120e}
+.panel a{box-shadow:0 0 0 1px #000}
 #search button{--back:#17130d}
-:is(.tale a,.duo a,.mid a,.ask a,.foot form button,#search button){position:relative}
-:is(.go,.pick,.tale a,.duo a,.mid a,.ask a,.foot form button,#search button){overflow:hidden;isolation:isolate;background:var(--drain);color:var(--text);letter-spacing:.01em;transition:color .3s ease-in-out,box-shadow .3s ease-in-out,opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1)}
-/* the fill sits above the circle, as it does on the original */
-:is(.go,.pick,.tale a,.duo a,.mid a,.ask a,.foot form button,#search button)::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill);transition:background .3s ease-in-out}
-:is(.go,.pick,.tale a,.duo a,.mid a,.ask a,.foot form button,#search button)::before{content:"";position:absolute;left:35%;bottom:-120%;width:60px;height:60px;background-color:var(--wave,var(--fill));border:6px solid var(--back);box-shadow:0 0 0 6px rgba(255,255,255,.1);border-radius:50%;transition:.75s ease;z-index:-2}
-:is(.go,.pick,.tale a,.duo a,.mid a,.ask a,.foot form button,#search button):is(:hover,:focus-visible),:is(.cat:focus-visible .go,.item:focus-visible .pick){color:var(--line);box-shadow:0 0 0 2px var(--line)}
-:is(.go,.pick,.tale a,.duo a,.mid a,.ask a,.foot form button,#search button):is(:hover,:focus-visible)::after,:is(.cat:focus-visible .go,.item:focus-visible .pick)::after{background:transparent}
-:is(.go,.pick,.tale a,.duo a,.mid a,.ask a,.foot form button,#search button):is(:hover,:focus-visible)::before,:is(.cat:focus-visible .go,.item:focus-visible .pick)::before{transform:scale(var(--grow,6));transform-origin:center top}
+:is(.tale a,.panel a,.mid a,.ask a,.foot form button,#search button){position:relative}
+:is(.go,.pick,.tale a,.panel a,.mid a,.ask a,.foot form button,#search button){overflow:hidden;isolation:isolate;background:var(--drain);color:var(--text);letter-spacing:.01em;transition:color .3s ease-in-out,box-shadow .3s ease-in-out,opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1)}
+/* the fill sits above the circle, as it does on the original. The circle is hidden at rest, or a sliver of gold shows at the bottom edge */
+:is(.go,.pick,.tale a,.panel a,.mid a,.ask a,.foot form button,#search button)::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--fill);transition:background .3s ease-in-out}
+:is(.go,.pick,.tale a,.panel a,.mid a,.ask a,.foot form button,#search button)::before{content:"";position:absolute;left:35%;bottom:-120%;width:60px;height:60px;background-color:var(--wave,var(--fill));border:6px solid var(--back);box-shadow:0 0 0 6px rgba(255,255,255,.1);border-radius:50%;visibility:hidden;transition:.75s ease;z-index:-2}
+:is(.go,.pick,.tale a,.panel a,.mid a,.ask a,.foot form button,#search button):is(:hover,:focus-visible),:is(.cat:focus-visible .go,.item:focus-visible .pick){color:var(--line);box-shadow:0 0 0 2px var(--line)}
+:is(.go,.pick,.tale a,.panel a,.mid a,.ask a,.foot form button,#search button):is(:hover,:focus-visible)::after,:is(.cat:focus-visible .go,.item:focus-visible .pick)::after{background:transparent}
+:is(.go,.pick,.tale a,.panel a,.mid a,.ask a,.foot form button,#search button):is(:hover,:focus-visible)::before,:is(.cat:focus-visible .go,.item:focus-visible .pick)::before{visibility:visible;transform:scale(var(--grow,6));transform-origin:center top}
 /* wide buttons, as on the Innova quote form */
-.go,.pick,.foot form button{--grow:10}
+.go,.pick,.tale a,.panel a,.foot form button{--grow:10}
 :is(.pick,.foot form button)::before{left:calc(50% - 36px)}
-:is(.go,.pick,.tale a,.duo a,.mid a,.ask a,.foot form button,#search button) i{display:inline-block;width:.95em;height:.95em;margin-left:.5em;vertical-align:-.12em;background:currentColor;transform:rotate(-45deg) translateX(0);transition:transform .5s ease;
+:is(.go,.pick,.tale a,.panel a,.mid a,.ask a,.foot form button,#search button) i{display:inline-block;width:.95em;height:.95em;margin-left:.5em;vertical-align:-.12em;background:currentColor;transform:rotate(-45deg) translateX(0);transition:transform .5s ease;
   -webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;
   --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 8h13M9 2.5 14.5 8 9 13.5'/%3E%3C/svg%3E")}
-:is(.go,.pick,.tale a,.duo a,.mid a,.ask a,.foot form button,#search button):is(:hover,:focus-visible) i,:is(.cat:focus-visible .go,.item:focus-visible .pick) i{transform:rotate(0) translateX(5px);animation:arrow 1s .5s infinite alternate}
+:is(.go,.pick,.tale a,.panel a,.mid a,.ask a,.foot form button,#search button):is(:hover,:focus-visible) i,:is(.cat:focus-visible .go,.item:focus-visible .pick) i{transform:rotate(0) translateX(5px);animation:arrow 1s .5s infinite alternate}
 @keyframes arrow{from{transform:rotate(0) translateX(5px)}to{transform:rotate(0) translateX(10px)}}
-@media(prefers-reduced-motion:reduce){:is(.go,.pick,.tale a,.duo a,.mid a,.ask a,.foot form button,#search button)::before,:is(.go,.pick,.tale a,.duo a,.mid a,.ask a,.foot form button,#search button) i{transition:none;animation:none!important}}
+@media(prefers-reduced-motion:reduce){:is(.go,.pick,.tale a,.panel a,.mid a,.ask a,.foot form button,#search button)::before,:is(.go,.pick,.tale a,.panel a,.mid a,.ask a,.foot form button,#search button) i{transition:none;animation:none!important}}
 
 /* motion layer: entrances come from the script at the end; these are the hover and scroll touches */
 @media(prefers-reduced-motion:no-preference){
@@ -430,8 +429,9 @@ nav a{white-space:nowrap}
       <a href="javascript:void(0)">Browse all products</a>
     </div>
 
-    <h1 aria-label="Vegas Print: custom made">
-      <span class="word" id="word" aria-hidden="true"><span>Vegas Print</span></span>
+    <h1 aria-label="Vegas Print Collective: custom made">
+      <span class="word" aria-hidden="true"><span data-text="Vegas Print">Vegas Print</span></span>
+      <span class="word second" aria-hidden="true"><span data-text="Collective">Collective</span></span>
       <span class="script" aria-hidden="true"><span>Custom</span><span>Made</span></span>
     </h1>
     <p class="sub">Created for you.</p>
@@ -454,15 +454,14 @@ nav a{white-space:nowrap}
 
 <section class="intro">
   <div class="mid">
-    <p class="marks"><span>[Las Vegas]</span> <span>[Made to order]</span></p>
-    <h2>Custom prints on luxury blanks</h2>
-    <p>Bring your own artwork or pick one of our Vegas tees. Order a single piece or a bulk run.</p>
+    <h2>About Vegas Print Collective</h2>
+    <p>We are a Las Vegas print shop making custom T-shirts, hoodies and sweatshirts. Bring your own artwork or pick one of our Vegas designs, and we print it direct to garment on luxury blanks. Every piece is made to order, from a single shirt to a bulk run for your team, event or business.</p>
     <div><a href="javascript:void(0)">Start your design <i></i></a></div>
   </div>
   <div class="belt">
-    <ul><li>T-shirts</li><li>Hoodies</li><li>Sweatshirts</li><li>Luxury blanks</li><li>Made to order</li><li>Direct to garment</li><li>Single or bulk</li><li>Las Vegas</li></ul>
-    <ul aria-hidden="true"><li>T-shirts</li><li>Hoodies</li><li>Sweatshirts</li><li>Luxury blanks</li><li>Made to order</li><li>Direct to garment</li><li>Single or bulk</li><li>Las Vegas</li></ul>
-    <ul aria-hidden="true"><li>T-shirts</li><li>Hoodies</li><li>Sweatshirts</li><li>Luxury blanks</li><li>Made to order</li><li>Direct to garment</li><li>Single or bulk</li><li>Las Vegas</li></ul>
+    <ul><li>T-shirts</li><li>Hoodies</li><li>Sweatshirts</li><li>Embroidery</li><li>Large format printing</li><li>Direct to garment</li><li>Business &amp; bulk orders</li><li>Luxury blanks</li><li>Made to order</li><li>Las Vegas</li></ul>
+    <ul aria-hidden="true"><li>T-shirts</li><li>Hoodies</li><li>Sweatshirts</li><li>Embroidery</li><li>Large format printing</li><li>Direct to garment</li><li>Business &amp; bulk orders</li><li>Luxury blanks</li><li>Made to order</li><li>Las Vegas</li></ul>
+    <ul aria-hidden="true"><li>T-shirts</li><li>Hoodies</li><li>Sweatshirts</li><li>Embroidery</li><li>Large format printing</li><li>Direct to garment</li><li>Business &amp; bulk orders</li><li>Luxury blanks</li><li>Made to order</li><li>Las Vegas</li></ul>
   </div>
 </section>
 
@@ -608,31 +607,34 @@ nav a{white-space:nowrap}
   </ul>
 </section>
 
-<section class="how" id="how" aria-label="How custom printing works">
+<section class="how" id="how" aria-label="How custom design works">
   <div class="guide">
     <div class="walk">
       <ol class="nums">
-        <li><button type="button" aria-label="Step 1: Pick your piece" aria-current=step>1</button></li>
-        <li><button type="button" aria-label="Step 2: Send your design">2</button></li>
-        <li><button type="button" aria-label="Step 3: Choose the finish">3</button></li>
+        <li><button type="button" aria-label="Step 1: Choose your canvas" aria-current=step>1</button></li>
+        <li><button type="button" aria-label="Step 2: Share your idea">2</button></li>
+        <li><button type="button" aria-label="Step 3: Approve your mockup">3</button></li>
         <li><button type="button" aria-label="Step 4: Printed to order">4</button></li>
       </ol>
       <div class="steps" aria-live="polite">
-        <div class=on><small>Step 01</small><h2>Pick your piece</h2><p>Start with a tee like this soft pink one, or choose a hoodie or sweatshirt, on a luxury blank in the size and color you want.</p><div class="tiles"><a href="javascript:void(0)" aria-label="Bubble Gum Rihanna T-Shirt" style="background:url(images/card-rihanna.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="Cosmic Kids Toddler Tee" style="background:url(images/card-cosmic-kids.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="Cowboy Carter Tee (Red Logo)" style="background:url(images/card-cowboy-carter.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="Kendrick Lamar GNX T-Shirt" style="background:url(images/card-gnx.webp) 50% 50% / 112% no-repeat"></a></div></div>
-        <div><small>Step 02</small><h2>Send your design</h2><p>Share an idea, like this bold “Nice to Meet You” front print, and tell us where it goes: front, back or both sides, regular or oversize.</p><div class="tiles"><a href="javascript:void(0)" aria-label="Nice to Meet You Tee" style="background:url(images/card-nice.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="The Millionaire Next Door Tee" style="background:url(images/card-millionaire.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="SZA Retro Tee" style="background:url(images/card-sza.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="Kobe Bean 8/24" style="background:url(images/card-kobe.webp) 50% 50% / 112% no-repeat"></a></div></div>
-        <div><small>Step 03</small><h2>Choose the finish</h2><p>Go with regular or ultra vibrant ink, like the full-color back print on this washed black sweatshirt, or add a metallic finish in gold, silver, red, blue or green.</p><div class="tiles"><a href="javascript:void(0)" aria-label="Back print close up" style="background:#e6e6e4 url(images/step-3-full.jpg) 23.5% 54.0% / 506% no-repeat"></a><a href="javascript:void(0)" aria-label="Back view" style="background:#e6e6e4 url(images/step-3-full.jpg) 17.5% 25.4% / 419% no-repeat"></a><a href="javascript:void(0)" aria-label="Front view" style="background:#e6e6e4 url(images/step-3-full.jpg) 100.0% 36.7% / 180% no-repeat"></a><a href="javascript:void(0)" aria-label="Front chest print" style="background:#e6e6e4 url(images/step-3-full.jpg) 78.6% 35.1% / 467% no-repeat"></a></div></div>
-        <div><small>Step 04</small><h2>Printed to order</h2><p>Like this “Not From Argentina, Con Amor” back print, every piece is hand-made to order in Las Vegas, whether you need one shirt or a bulk run.</p><div class="tiles"><a href="javascript:void(0)" aria-label="Not From Argentina Con Amor Tee" style="background:url(images/card-argentina.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="Guardian Energy Hoodie" style="background:url(images/card-guardian.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="The Last Shot Crewneck" style="background:url(images/card-last-shot.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="Jesus Saves Love Heals Hoodie" style="background:url(images/card-jesus-saves.webp) 50% 50% / 112% no-repeat"></a></div></div>
+        <div class=on><small>Custom design · Step 01</small><h2>Choose your canvas</h2><p>Start your custom design on a tee like this soft pink one, or a hoodie or sweatshirt, in the size and color you want.</p><div class="tiles"><a href="javascript:void(0)" aria-label="Bubble Gum Rihanna T-Shirt" style="background:url(images/card-rihanna.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="Cosmic Kids Toddler Tee" style="background:url(images/card-cosmic-kids.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="Cowboy Carter Tee (Red Logo)" style="background:url(images/card-cowboy-carter.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="Kendrick Lamar GNX T-Shirt" style="background:url(images/card-gnx.webp) 50% 50% / 112% no-repeat"></a></div></div>
+        <div><small>Custom design · Step 02</small><h2>Share your idea</h2><p>Upload your art, logo or photo, or just describe it and we design it for you, like this bold “Nice to Meet You” front print.</p><div class="tiles"><a href="javascript:void(0)" aria-label="Nice to Meet You Tee" style="background:url(images/card-nice.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="The Millionaire Next Door Tee" style="background:url(images/card-millionaire.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="SZA Retro Tee" style="background:url(images/card-sza.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="Kobe Bean 8/24" style="background:url(images/card-kobe.webp) 50% 50% / 112% no-repeat"></a></div></div>
+        <div><small>Custom design · Step 03</small><h2>Approve your mockup</h2><p>See your design on the garment before we print. Set the placement and finish: regular, ultra vibrant or metallic ink.</p><div class="tiles"><a href="javascript:void(0)" aria-label="Back print close up" style="background:#e6e6e4 url(images/step-3-full.jpg) 23.5% 54.0% / 506% no-repeat"></a><a href="javascript:void(0)" aria-label="Back view" style="background:#e6e6e4 url(images/step-3-full.jpg) 17.5% 25.4% / 419% no-repeat"></a><a href="javascript:void(0)" aria-label="Front view" style="background:#e6e6e4 url(images/step-3-full.jpg) 100.0% 36.7% / 180% no-repeat"></a><a href="javascript:void(0)" aria-label="Front chest print" style="background:#e6e6e4 url(images/step-3-full.jpg) 78.6% 35.1% / 467% no-repeat"></a></div></div>
+        <div><small>Custom design · Step 04</small><h2>Printed to order</h2><p>Your design is hand-made to order in Las Vegas, like this “Con Amor” back print, whether you need one shirt or a bulk run.</p><div class="tiles"><a href="javascript:void(0)" aria-label="Not From Argentina Con Amor Tee" style="background:url(images/card-argentina.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="Guardian Energy Hoodie" style="background:url(images/card-guardian.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="The Last Shot Crewneck" style="background:url(images/card-last-shot.webp) 50% 50% / 112% no-repeat"></a><a href="javascript:void(0)" aria-label="Jesus Saves Love Heals Hoodie" style="background:url(images/card-jesus-saves.webp) 50% 50% / 112% no-repeat"></a></div></div>
       </div>
       <div class="turn">
-        <button type="button" aria-label="Previous step"><svg viewBox="0 0 20 20"><path d="M12 4.5 6.5 10l5.5 5.5"/></svg></button>
-        <button type="button" aria-label="Next step"><svg viewBox="0 0 20 20"><path d="M8 4.5 13.5 10 8 15.5"/></svg></button>
+        <a class="go" href="javascript:void(0)">Start your design <i></i></a>
+        <div>
+          <button type="button" aria-label="Previous step"><svg viewBox="0 0 20 20"><path d="M12 4.5 6.5 10l5.5 5.5"/></svg></button>
+          <button type="button" aria-label="Next step"><svg viewBox="0 0 20 20"><path d="M8 4.5 13.5 10 8 15.5"/></svg></button>
+        </div>
       </div>
     </div>
     <div class="views" aria-hidden="true">
       <div class=on style="--bg:radial-gradient(60% 55% at 50% 42%,#c08d3c,#6b4a1c 62%,#33240f)"><img class="man" style="--w:min(54%,calc(clamp(580px,86svh,860px)*.5));--x:-50%;--y:20%" src="images/model.png" alt=""><img class="photo" src="images/step-1.jpg" alt="" style="object-fit:contain;background:#e3e3e3" onerror="this.remove()"></div>
-      <div style="--bg:linear-gradient(125deg,#e9d6b0,#c9a66a)"><img style="--w:168%;--x:-52%;--y:-46%" src="https://vegasprintcollective.com/wp-content/uploads/2026/08/VPC-Summerlin-Back.png" alt="" loading="lazy"><img class="photo" src="images/step-2-full.jpg" alt="Man in a Nice to Meet You T-shirt and black trousers under the words Shop the Look"></div>
+      <div style="--bg:linear-gradient(125deg,#e9d6b0,#c9a66a)"><img style="--w:168%;--x:-52%;--y:-46%" src="https://vegasprintcollective.com/wp-content/uploads/2026/08/VPC-Summerlin-Back.png" alt="" loading="lazy"><img class="photo" src="images/step-2-wear.jpg" alt="Man in a Nice to Meet You T-shirt in front of large lettering that says Wear Your Idea"></div>
       <div style="--bg:linear-gradient(125deg,#f2dfb4,#cfa95f)"><img style="--w:168%;--x:-50.5%;--y:-50%" src="https://vegasprintcollective.com/wp-content/uploads/2026/08/LV-VPC-Mock--scaled.png" alt="" loading="lazy"><img class="photo" src="images/step-3-full.jpg" alt="Washed black sweatshirt with a car print on the back, shown on a model from four angles"></div>
-      <div style="--bg:linear-gradient(125deg,#efe4cd,#cdb88f)"><img style="--w:215%;--x:-50.5%;--y:-47%" src="https://vegasprintcollective.com/wp-content/uploads/2026/08/Vegas-Print-Collective-IG-edit-House-Back-of-Shirt.png" alt="" loading="lazy"><img class="photo" src="images/step-4.jpg" alt="Cream T-shirt with a Not From Argentina, Con Amor back print, laid on a mustard armchair" onerror="this.remove()"></div>
+      <div style="--bg:linear-gradient(125deg,#efe4cd,#cdb88f)"><img style="--w:215%;--x:-50.5%;--y:-47%" src="https://vegasprintcollective.com/wp-content/uploads/2026/08/Vegas-Print-Collective-IG-edit-House-Back-of-Shirt.png" alt="" loading="lazy"><img class="photo" src="images/step-4-pile.webp" alt="Person holding a tall armful of printed hoodies and sweatshirts" style="object-position:50% 65%" onerror="this.remove()"></div>
     </div>
   </div>
 </section>
@@ -665,17 +667,22 @@ nav a{white-space:nowrap}
   </div></div>
 </section>
 
-<section class="duo">
-  <div class="left">
-    <div class="copy">
-      <h2>Belly: Tommy and Sincere</h2>
-      <p>A hip-hop culture tee with a bold Belly graphic. Made from heavyweight 270 GSM, 100% USA cotton, pigment dyed for a rich vintage color, with a relaxed, oversized fit.</p>
-      <div><a href="javascript:void(0)">Shop the tee <i></i></a></div>
-    </div>
-    <div class="plate low"><img src="images/jesus-hoodie.webp" width="864" height="1152" alt="Model wearing a washed charcoal hoodie with a crowned Jesus graphic and Jesus Saves, Love Heals sleeve lettering" loading="lazy"></div>
-  </div>
-  <p class="upright">Printed to order</p>
-  <div class="plate high"><img src="images/belly-tee.webp" width="864" height="1152" alt="Model wearing a washed charcoal Belly graphic T-shirt against an orange backdrop" style="object-position:50% 0;transform-origin:50% 0" loading="lazy"></div>
+<section class="serve" id="services" aria-label="Our services">
+  <article class="panel">
+    <img class="art" src="images/service-embroidery.webp" alt="Orange hoodie with an embroidered retro TV on the chest" loading="lazy">
+    <h2>Custom <em>embroidery.</em></h2>
+    <a href="javascript:void(0)">Stitch my logo <i></i></a>
+  </article>
+  <article class="panel">
+    <img class="art" src="images/service-large-format.webp" alt="Large art prints laid out on a table beside a wide printer" loading="lazy">
+    <h2>Large format <em>printing.</em></h2>
+    <a href="javascript:void(0)">Print my artwork <i></i></a>
+  </article>
+  <article class="panel">
+    <img class="art" src="images/service-bulk.webp" alt="Row of printed hoodies and a sweatshirt laid out on a maroon backdrop" loading="lazy">
+    <h2>Business and <em>bulk orders.</em></h2>
+    <a href="javascript:void(0)">Price my order <i></i></a>
+  </article>
 </section>
 
 <section class="story" id="story">
@@ -690,9 +697,9 @@ nav a{white-space:nowrap}
     </div>
     <div class="shade"></div>
     <div class="tale">
-      <h2>Hand-made to order on luxury blanks</h2>
-      <p>Every piece starts with the highest-grade luxury blanks, never the standard low-cost kind. We also work with local schools, charities, youth organizations and homeless shelters to provide clothing and team shirts for people in need.</p>
-      <a href="javascript:void(0)">Read our story <i></i></a>
+      <h2>Designed in Las Vegas</h2>
+      <p>No artwork? No problem. Pick one of our original Vegas designs and we print it to order in your size and color.</p>
+      <a href="javascript:void(0)">Shop our designs <i></i></a>
     </div>
   </div>
 </section>
@@ -709,6 +716,7 @@ nav a{white-space:nowrap}
     <details name="faq"><summary>What are the T-shirts made of?<i></i></summary><p>Most of our tees are heavyweight 100% cotton with a vintage wash and a relaxed, oversized fit. Fabric and sizes vary by design, so check the product page before you order.</p></details>
     <details name="faq"><summary>How should I wash my shirt?<i></i></summary><p>Machine wash cold with similar colors, then tumble dry on low.</p></details>
     <details name="faq"><summary>Where are your shirts printed?<i></i></summary><p>Our designs are created and printed in Las Vegas, Nevada. Each piece is made to order.</p></details>
+    <details name="faq"><summary>Do you work with schools and charities?<i></i></summary><p>Yes. We work with local schools, charities, youth organizations and homeless shelters to provide clothing and team shirts for people in need.</p></details>
   </div>
 </section>
 
@@ -749,16 +757,18 @@ nav a{white-space:nowrap}
 <script>
 {
   /* Keep the big word margin to margin: narrow the letters first, then the size, then add spacing. */
-  const h = document.getElementById('word'), s = h.firstElementChild;
-  const fit = () => {
-    h.style.fontSize = ''; s.style.letterSpacing = '0'; h.style.fontStretch = '100%';
-    const W = h.clientWidth, over = () => s.offsetWidth > W;
-    for (let w = 100; w > 75 && over(); w--) h.style.fontStretch = w - 1 + '%';
-    if (over()) h.style.fontSize = parseFloat(getComputedStyle(h).fontSize) * W / s.offsetWidth * .995 + 'px';
-    s.style.letterSpacing = (W - s.offsetWidth) / 10.5 + 'px';
-  };
-  new ResizeObserver(fit).observe(h);
-  document.fonts.ready.then(fit);
+  document.querySelectorAll('.hero .word').forEach(h => {
+    const s = h.firstElementChild;
+    const fit = () => {
+      h.style.fontSize = ''; s.style.letterSpacing = '0'; h.style.fontStretch = '100%';
+      const W = h.clientWidth, over = () => s.offsetWidth > W;
+      for (let w = 100; w > 75 && over(); w--) h.style.fontStretch = w - 1 + '%';
+      if (over()) h.style.fontSize = parseFloat(getComputedStyle(h).fontSize) * W / s.offsetWidth * .995 + 'px';
+      s.style.letterSpacing = (W - s.offsetWidth) / (s.textContent.length - .5) + 'px';
+    };
+    new ResizeObserver(fit).observe(h);
+    document.fonts.ready.then(fit);
+  });
 
   /* Search and favourites: one open at a time; Escape or a click outside closes them. */
   const btns = [...document.querySelectorAll('[data-panel]')];
@@ -786,12 +796,6 @@ nav a{white-space:nowrap}
     twin.querySelectorAll('a').forEach(a => a.tabIndex = -1);
     run.after(twin);
   });
-  if (!still) {
-    const rise = new IntersectionObserver(list => list.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.remove('hold'); rise.unobserve(e.target); }
-    }), { threshold: .15 });
-    document.querySelectorAll('.copy > *, .plate, .upright').forEach(el => { el.classList.add('hold'); rise.observe(el); });
-  }
 
   const intro = document.querySelector('.intro');
   if (!still) {
@@ -948,7 +952,7 @@ if (!matchMedia('(prefers-reduced-motion:reduce)').matches && 'IntersectionObser
       seen.unobserve(e.target);
     });
   }, { rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('.head, .guide, .names .row, .ask > *, .faq details, .join > div > *, .foot .mark, .foot .cols > div:not(.links), .foot .links > div, .foot form, .foot .legal')
+  document.querySelectorAll('.head, .guide, .names .row, .panel h2, .panel a, .ask > *, .faq details, .join > div > *, .foot .mark, .foot .cols > div:not(.links), .foot .links > div, .foot form, .foot .legal')
     .forEach(el => { el.style.opacity = 0; seen.observe(el); });
 }
 </script>
